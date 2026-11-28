@@ -19,3 +19,7 @@ __pycache__/
 data/private/
 data/raw/
 sensemaker_tools/
+
+# Sensemaker run internals (resume checkpoints and logs)
+data/sensemaker_*/**/.checkpoints/
+data/sensemaker_*/**/.logs/
