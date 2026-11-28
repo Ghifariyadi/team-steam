@@ -393,6 +393,55 @@ footer{box-shadow:none}
 @media(prefers-reduced-motion:reduce){.agbar i{transform:none}}
 
 .agtr .tx{filter:blur(3.2px);transition:filter .7s ease .1s}
+
+/* refined: two storylines */
+.rf{margin-top:18px;position:relative}
+.rfrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 22px;opacity:0}
+.slide.on .rfrow{animation:stepIn .8s cubic-bezier(.16,1,.3,1) calc(.2s + var(--r)*2.4s) both}
+.rfn{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rfn span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--mono);color:#ff9a78;box-shadow:inset 0 0 0 1px #ff9a7855;background:#ff9a7810}
+.rfn i{flex:1;width:1px;background:linear-gradient(#ff9a7855,#ffffff0a);min-height:20px;transform-origin:top;transform:scaleY(0)}
+.slide.on .rfrow:first-child .rfn i{animation:grow 1s ease 1.6s both}
+.rfrow:last-of-type .rfn i{display:none}
+@keyframes grow{to{transform:scaleY(1)}}
+.rfb{padding-bottom:16px}.rfrow:last-of-type .rfb{padding-bottom:0}
+.rfb h3{margin:4px 0 0;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:600;letter-spacing:-.04em;color:#f4f1ec}
+.rfcmp{display:flex;align-items:flex-end;gap:26px;margin-top:12px}
+.rfcmp>div{min-width:0}
+.rfcmp .mono{display:block;font-size:10.5px;letter-spacing:.1em;color:#7c776f;margin-bottom:6px}
+.rfcmp b{font-size:clamp(2.2rem,3.8vw,3.2rem);font-weight:600;letter-spacing:-.055em;line-height:1;color:#e9e5de;font-variant-numeric:tabular-nums}
+.rfcmp .hot b{background-image:linear-gradient(180deg,#ff9d92,#e5484d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rfcmp small{margin-left:8px;color:#8b8780;font-size:15px}
+.rfarr{width:54px;height:12px;color:#5d5952;margin-bottom:16px;flex:none}
+.rfwhy{margin-top:14px;display:flex;align-items:center;gap:22px}
+.rfwhy>p{margin:0;max-width:15em;color:#a8a39b;font-size:15.5px;line-height:1.5}
+.rfq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:#ffffff08}
+.rfq q{font-size:15.5px;color:#e9e5de;quotes:none}.rfq .mono{margin:0}
+.rfcmp.two{align-items:stretch;gap:44px}
+.rfcmp.one{align-items:center;gap:40px}.rfcmp.one .hot b{font-size:clamp(3rem,5.4vw,4.4rem)}.rfcmp.one .hot small{font-size:17px}
+.rfq.lg{flex:1;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 22px;border-radius:16px}.rfq.lg q{font-size:21px;line-height:1.3}.rfq.lg>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rfwhy>p{max-width:34em!important}
+.rfcmp.two .cklist{flex:1}.rfcmp.two .res{flex:1.1}
+.rfcmp.two .cklist h4{margin:0 0 10px}
+.res .rfq{margin-top:12px}
+.rf .foot{margin:14px 0 0 66px;color:#6f6b65;font-size:13.5px;opacity:0}
+.slide.on .rf .foot{animation:stepIn .8s ease 4.4s both}
+@media(max-width:760px){.rfcmp{flex-wrap:wrap}.rfarr{display:none}.rfcmp.two{flex-direction:column}.rf .foot{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.rfrow,.rf .foot{opacity:1}.rfn i{transform:none}}
+
+/* step 2 starts blurred; a button unblurs it */
+.rf{position:relative}
+.rfrow{position:relative}
+.slide.on .rfrow{animation-delay:calc(.2s + var(--r)*1.1s)!important}
+.rfrow:last-of-type .rfb,.rfrow:last-of-type .rfn span{transition:filter 1s cubic-bezier(.16,1,.3,1),opacity 1s ease}
+.rfrow.locked .rfb{filter:blur(9px);opacity:.45;user-select:none;pointer-events:none}
+.rfrow.locked .rfn span{opacity:.5}
+.rfgo{position:absolute;left:66px;right:0;top:46%;margin:0 auto;width:max-content;z-index:2;appearance:none;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:999px;font:500 15px Geist,Arial,sans-serif;color:#16140f;font-weight:600;background:linear-gradient(180deg,#f4f2ee,#cfccc5);box-shadow:inset 0 1px 0 #fff,0 8px 20px -10px #000;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .5s,visibility .5s}
+.rfgo:hover{transform:translateY(-2px)}.rfgo:active{transform:translateY(1px)}
+.rfgo span{transition:transform .3s}.rfgo:hover span{transform:translateX(3px)}
+.rfrow:not(.locked) .rfgo{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.94)}
+.rf:not(.open) .foot{animation:none!important;opacity:0}
+.rf.open .foot{animation:stepIn .8s ease .7s both!important}
 /* darker tone */
 .pst .chev,.pst .cv:last-child .chev{background-image:linear-gradient(135deg,#b8714a,#a64a4a)!important}
 .pst .chev.on,.pst .cv.on .chev{color:#1a0c08}
@@ -439,18 +488,19 @@ footer{box-shadow:none}
 <div class="cards games"><div class="game-slot" data-order="0"><article class="game card reveal" id="game-0" style="--tone:rgba(255,107,107,.28);--corner:0% 0%;--d:0.0s"><h3>Counter-Strike 2</h3><div class="collected mono"><span data-value="3017" data-int>3,017</span> reviews collected</div></article></div><div class="game-slot" data-order="1"><article class="game card reveal" id="game-1" style="--tone:rgba(247,180,90,.26);--corner:100% 0%;--d:0.12s"><h3>PUBG</h3><div class="collected mono"><span data-value="2404" data-int>2,404</span> collected · <span data-value="2402" data-int>2,402</span> labeled</div></article></div><div class="game-slot" data-order="2"><article class="game card reveal" id="game-2" style="--tone:rgba(255,122,160,.26);--corner:0% 0%;--d:0.24s"><h3>GTA V</h3><div class="collected mono"><span data-value="1944" data-int>1,944</span> reviews collected</div></article></div></div>
 <div class="nums three center"><div class="num reveal" style="--d:0s"><b><span data-value="7365" data-int>7,365</span></b><span>reviews collected</span></div><div class="num reveal" style="--d:.08s"><b><span data-value="7363" data-int>7,363</span></b><span>labeled, two empty skipped</span></div><div class="num reveal" style="--d:.16s"><b>80%</b><span>not in English. Gemini reads the original.</span></div></div>
 <button type="button" class="nx" data-go="method">Next: Method →</button></article><article class="slide" data-id="method" hidden><div class="stitle"><h2>Method</h2><p>From references to a tested codebook.</p></div><div class="msteps"><i class="mline"></i><i class="mhead"></i><div class="mst" style="--k:0"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H19v-5"/></svg><span>01</span></div><h3>Gather references</h3><p>Kowert (2020) for toxicity, Van Hee et al. (2018) for irony.</p></div><div class="mst" style="--k:1"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>02</span></div><h3>Write a codebook</h3><p>Two yes-or-no rules: toxicity and irony.</p></div><div class="mst" style="--k:2"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg><span>03</span></div><h3>Test on 90 reviews</h3><p>30 reviews per game, read blind.</p></div><div class="mst" style="--k:3"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6-.2 4.2 1.3 4.6 4.3"/></svg><span>04</span></div><h3>Add a second annotator</h3><p>The same 90, labeled separately, then compared.</p></div></div><p class="foot reveal">Irony includes sarcasm. Humor, exaggeration or swearing alone does not count.</p><button type="button" class="nx" data-go="agreement">Next: Agreement →</button></article><article class="slide" data-id="agreement" hidden><div class="stitle"><h2>Agreement</h2><p>Two humans coded the same reviews. They agreed, so we scaled up.</p></div><div class="ag"><div class="agcard"><div class="aghd"><h3>Kappa test</h3><span class="mono agtag">HUMAN VS HUMAN</span></div>
-<div class="agnums"><div><b><span data-value="84.5" data-delay="250" data-dur="800">0.0</span><i>%</i></b><span>toxicity · 89 reviews</span></div><div><b><span data-value="90.3" data-delay="400" data-dur="800">0.0</span><i>%</i></b><span>irony · 83 reviews</span></div></div>
+<div class="agnums"><div><b><span data-value="84.5" data-delay="250" data-dur="800">0.0</span><i>%</i></b><span>toxicity</span></div><div><b><span data-value="90.3" data-delay="400" data-dur="800">0.0</span><i>%</i></b><span>irony</span></div></div>
 <div class="agbtm"><ul class="agck">
 <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.3l2.9 2.9 5.5-6"/></svg>Both scores above 0.80</li>
 <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.3l2.9 2.9 5.5-6"/></svg>Two people label alike</li>
 <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.3l2.9 2.9 5.5-6"/></svg>Good to go, handed to Gemini</li></ul></div></div>
-<div class="agscale"><div class="agrow"><span class="agpct"><span data-value="100" data-delay="1400" data-dur="3600" data-ease="io" data-int>0</span><u>%</u><em>of reviews labeled by <b class="gem">Gemini</b></em></span><span class="agbig"><span data-value="7363" data-delay="1400" data-dur="3600" data-ease="io" data-int>0</span><em>/ 7,363</em></span></div><div class="agtick"><div class="agth"><span class="mono"><b></b><s>GEMINI · LABELING</s></span><span class="mono">TOXIC</span><span class="mono">IRONIC</span></div><div class="agtbody"></div></div><div class="agbar"><i></i></div></div></div><button type="button" class="nx" data-go="refined">Next: Refined version →</button></article><article class="slide" data-id="refined" hidden><div class="stitle"><h2>Refined version</h2><p>First pass said almost half were toxic. Something was off.</p></div>
-<div class="nums two"><div class="num reveal" style="--d:0s"><b><span data-value="47.5">47.5</span>%</b><span>first pass · 3,499 reviews</span></div><div class="num reveal hot" style="--d:.1s"><b><span data-value="22.7">22.7</span>%</b><span>after one new rule · 1,669 reviews</span></div></div>
-<div class="split"><div class="reveal"><p class="pull">“Great game but ruined by cheaters”</p><span class="pullsrc">GTA V · real review</span><div class="pills"><span class="tag pill toxic"><i></i>First pass: toxic</span><span class="tag pill safe"><i></i>Now: not toxic</span></div></div>
-<div class="cklist reveal" style="--d:.1s"><h4>The rule we added</h4><div class="ck"><i class="n">×</i><span>Complaining about cheaters, on its own</span></div><div class="ck"><i class="y">✓</i><span>Cheaters plus an insult, slur or threat</span></div><div class="ck"><i class="n">×</i><span>Insults aimed only at the developer</span></div></div></div>
-<div class="plainbars"><span class="qlabel reveal">Recheck of 3,499 first-pass positives</span><div class="row" style="--i:0;--value:47.7%"><span>Stayed toxic</span><span class="bar"><i></i></span><em>1,669</em></div><div class="row" style="--i:1;--value:52.3%"><span>Not toxic now</span><span class="bar"><i></i></span><em>1,829</em></div><div class="row" style="--i:2;--value:0.3%"><span>Uncertain</span><span class="bar"><i></i></span><em>1</em></div></div>
-<p class="foot reveal">We added the rule after seeing results, and we say so. Irony labels stayed the same.</p>
-<button type="button" class="nx" data-go="findings">Next: Findings →</button></article><article class="slide" data-id="findings" hidden><div class="stitle"><h2>Findings</h2><p>Share of each game’s labeled reviews, with the revised rule.</p></div>
+<div class="agscale"><div class="agrow"><span class="agpct"><span data-value="100" data-delay="1400" data-dur="3600" data-ease="io" data-int>0</span><u>%</u><em>of reviews labeled by <b class="gem">Gemini</b></em></span><span class="agbig"><span data-value="7363" data-delay="1400" data-dur="3600" data-ease="io" data-int>0</span><em>/ 7,363</em></span></div><div class="agtick"><div class="agth"><span class="mono"><b></b><s>GEMINI · LABELING</s></span><span class="mono">TOXIC</span><span class="mono">IRONIC</span></div><div class="agtbody"></div></div><div class="agbar"><i></i></div></div></div><button type="button" class="nx" data-go="refined">Next: Refined version →</button></article><article class="slide" data-id="refined" hidden><div class="stitle"><h2>Refined version</h2><p>We spotted a gap, found the cause, then fixed the rule.</p></div><div class="rf">
+<div class="rfrow" style="--r:0"><div class="rfn"><span>01</span><i></i></div><div class="rfb"><h3>After we rolled out to all, almost half is toxic</h3>
+<div class="rfcmp one"><div class="hot"><span class="mono">GEMINI ON ALL · 7,363 REVIEWS</span><b><span data-value="47.5" data-delay="500" data-dur="900">0.0</span>%</b><small>toxic</small></div><div class="rfq lg"><q>“Great game but ruined by cheaters”</q><div><span class="mono">GTA V · REAL REVIEW</span><span class="tag pill toxic"><i></i>First pass: toxic</span></div></div></div>
+<div class="rfwhy"><p>But in the first 90 we checked by hand, only ~10% were toxic. That gap made no sense, so we read the data: Gemini was labeling plain cheater complaints as toxic.</p></div></div></div>
+<div class="rfrow" style="--r:1"><button type="button" class="rfgo">Show the fix <span>→</span></button><div class="rfn"><span>02</span><i></i></div><div class="rfb"><h3>Refine the rule</h3>
+<div class="rfcmp two"><div class="cklist"><h4>The rule we added</h4><div class="ck"><i class="n">×</i><span>Complaining about cheaters, on its own</span></div><div class="ck"><i class="y">✓</i><span>Cheaters plus an insult, slur or threat</span></div></div>
+<div class="hot res"><span class="mono">AFTER THE NEW RULE · 1,669 REVIEWS</span><b><span data-value="22.7" data-delay="300" data-dur="900">0.0</span>%</b><small>toxic, down from 47.5%</small><div class="rfq"><q>“Great game but ruined by cheaters”</q><span class="tag pill safe"><i></i>Now: not toxic</span></div></div></div></div></div>
+<p class="foot">We added the rule after seeing the results, and we say so. The 90-review pilot is small, so ~10% is only a rough guide.</p></div><button type="button" class="nx" data-go="findings">Next: Findings →</button></article><article class="slide" data-id="findings" hidden><div class="stitle"><h2>Findings</h2><p>Share of each game’s labeled reviews, with the revised rule.</p></div>
 <div class="cards findings">
 <article class="finding card reveal" style="--tone:#ff87482e"><div class="big"><span data-value="22.7">22.7</span><sup>%</sup></div><h3>of 7,363 reviews mention toxicity</h3><p>GTA V is the lowest.</p><div class="row" style="--i:0;--value:27.9%"><span>Counter-Strike 2</span><span class="bar"><i></i></span><em>27.9%</em></div><div class="row" style="--i:1;--value:20.8%"><span>PUBG</span><span class="bar"><i></i></span><em>20.8%</em></div><div class="row" style="--i:2;--value:16.8%"><span>GTA V</span><span class="bar"><i></i></span><em>16.8%</em></div></article>
 <article class="finding card reveal" style="--tone:#6ea8ff30;--corner:100% 0%;--d:.12s"><div class="big"><span data-value="25.0">25.0</span><sup>%</sup></div><h3>of reviews use irony</h3><p>Players who do not recommend a game mention toxicity more often.</p><div class="pair" aria-label="Toxicity mention by recommendation"><div><strong><span data-value="28.4">28.4</span>%</strong><span>Not recommended</span></div><div><strong><span data-value="19.9">19.9</span>%</strong><span>Recommended</span></div></div></article>
@@ -682,7 +732,8 @@ document.addEventListener('keydown', e => {
     const GROUP = {overview:'overview',data:'data-method',method:'data-method',agreement:'scale-up',refined:'scale-up',findings:'scale-up',topics:'scale-up',examples:'scale-up',interp:'interpretation',limits:'interpretation',steam:'interpretation'};
     // counters on this page are driven here, so every slide counts up each time it opens
     pst.querySelectorAll('[data-value]').forEach(e => { e.dataset.v = e.dataset.value; e.removeAttribute('data-value'); });
-    const count = root => root.querySelectorAll('[data-v]').forEach(el => {
+    const count = (root, force) => root.querySelectorAll('[data-v]').forEach(el => {
+      if (!force && el.closest('.rfrow.locked')) return;
       const v = +el.dataset.v, int = el.hasAttribute('data-int'), from = +el.dataset.from || 0, dly = +el.dataset.delay || 0, dur = +el.dataset.dur || 1400, io = el.dataset.ease === 'io';
       const f = new Intl.NumberFormat('en-US', {minimumFractionDigits: int ? 0 : 1, maximumFractionDigits: int ? 0 : 1});
       if (reduce.matches) { el.textContent = f.format(v); return; }
@@ -759,13 +810,19 @@ document.addEventListener('keydown', e => {
       var startTicker = () => { const tk = pst.querySelector('.agtick'); tk.classList.remove('done'); tk.querySelector('.agth s').textContent = 'GEMINI · LABELING'; if (reduce.matches) return; clearTimeout(tkT); clearTimeout(tkE); tkT = setTimeout(() => { tkOn = true; last = 0; cancelAnimationFrame(tkRaf); tkRaf = requestAnimationFrame(loop); }, 1200); tkE = setTimeout(() => { settle(); tk.classList.add('done'); tk.querySelector('.agth s').textContent = 'GEMINI · DONE'; }, 5000); };
       var stopTicker = () => { clearTimeout(tkT); clearTimeout(tkE); tkOn = false; cancelAnimationFrame(tkRaf); };
     }
+
+    // refined version: step 2 stays blurred until the button is pressed
+    const rf = pst.querySelector('.rf'), r2 = rf && rf.querySelector('.rfrow:last-of-type');
+    const lockRf = () => { if (!r2) return; r2.classList.add('locked'); rf.classList.remove('open'); r2.querySelectorAll('[data-v]').forEach(e => { e.textContent = (+e.dataset.v || 0) ? (e.hasAttribute('data-int') ? '0' : '0.0') : e.textContent; }); };
+    const openRf = () => { if (!r2 || !r2.classList.contains('locked')) return; r2.classList.remove('locked'); rf.classList.add('open'); count(r2, true); };
+    if (r2) { r2.querySelector('.rfgo').addEventListener('click', openRf); }
     const tabs = [...document.querySelectorAll('.links a')];
     const show = (id, scroll) => {
       const i = ids.indexOf(id); if (i < 0) return;
       slides.forEach((s, k) => { s.hidden = k !== i; s.classList.remove('on'); s.querySelectorAll('.reveal').forEach(r => r.classList.remove('in')); });
       btns.forEach((b, k) => b.classList.toggle('on', k === i));
       const s = slides[i]; pst.querySelector('.slides').scrollTop = 0; void s.offsetWidth; s.classList.add('on');
-      requestAnimationFrame(() => { s.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); count(s); if (id === 'agreement') { drawScale(); startTicker && startTicker(); } else { cancelAnimationFrame(agRaf); stopTicker && stopTicker(); } });
+      requestAnimationFrame(() => { s.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); lockRf(); count(s); if (id === 'agreement') { drawScale(); startTicker && startTicker(); } else { cancelAnimationFrame(agRaf); stopTicker && stopTicker(); } });
       tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + GROUP[id]));
       if (scroll) pst.parentElement.scrollIntoView({behavior: reduce.matches ? 'auto' : 'smooth', block: 'start'});
     };
