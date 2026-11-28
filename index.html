@@ -219,8 +219,8 @@ footer{box-shadow:none}
 
 /* pst layout: a menu on the left, one slide at a time on the right */
 .pstwrap{width:min(1240px,94vw);margin:clamp(30px,5vw,80px) auto 0;padding-bottom:70px}
-.pst{display:grid;grid-template-columns:250px minmax(0,1fr);height:clamp(600px,calc(100vh - 120px),800px);border-radius:32px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#ffffff08 0%,#ffffff03 28%,#0c0b0a99 62%,#0a09089e 100%);-webkit-backdrop-filter:blur(34px) saturate(1.7) brightness(.8);backdrop-filter:blur(34px) saturate(1.7) brightness(.8);box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -1px 0 #0000008c,inset 1px 0 0 #ffffff12,inset -1px 0 0 #ffffff0a,0 0 0 1px #e8c27a12,0 30px 70px -22px #000c,0 8px 26px -10px #000b,0 0 80px -30px #e8a85a40}
-.pst::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 45% at 12% -8%,#ffffff0b,transparent 70%),radial-gradient(45% 40% at 100% 105%,#ff8a6a1c,transparent 70%)}
+.pst{display:grid;grid-template-columns:250px minmax(0,1fr);height:clamp(600px,calc(100vh - 120px),800px);border-radius:32px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#ffffff05 0%,#ffffff02 28%,#070605b3 62%,#060504bf 100%);-webkit-backdrop-filter:blur(34px) saturate(1.7) brightness(.62);backdrop-filter:blur(34px) saturate(1.7) brightness(.62);box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0000008c,inset 1px 0 0 #ffffff12,inset -1px 0 0 #ffffff0a,0 0 0 1px #e8c27a12,0 30px 70px -22px #000c,0 8px 26px -10px #000b,0 0 80px -30px #e8a85a22}
+.pst::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 45% at 12% -8%,#ffffff06,transparent 70%),radial-gradient(45% 40% at 100% 105%,#ff8a6a14,transparent 70%)}
 .pst::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(150deg,#f3d9a438,#f3d9a40a 30%,#f3d9a400 60%,#ffb08a4d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .menu{display:flex;flex-direction:column;align-items:flex-start;padding:52px 0 52px 44px}
 .mg{margin:22px 0 6px;font:400 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#4f4c47}
@@ -266,6 +266,45 @@ footer{box-shadow:none}
 .pst .game-slot .game{transform:none!important;opacity:1!important;filter:none!important}
 
 
+
+/* method steps: icon badge, number, small arrow */
+.msteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px;margin-top:56px}
+.mtop{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.mic{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#e9a07a;background:linear-gradient(160deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px 0 #ffffff1a,0 8px 18px -8px #000;flex:none}
+.mic svg{width:21px;height:21px}
+.mn{font:400 13px var(--mono);color:#d98a64;letter-spacing:.05em}
+.mar{flex:1;min-width:30px;height:10px;color:#58544d;margin-left:4px}.mar svg{width:100%;height:10px;display:block}
+.mst h3{margin:0;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.18;font-weight:600;letter-spacing:-.035em}
+.mst .wt{color:#f4f1ec}.mst .wg{color:#9a958d}
+.mst p{margin:12px 0 0;color:#8b8780;font-size:15px;line-height:1.55;max-width:15em}
+@media(max-width:999.98px){.msteps{grid-template-columns:1fr 1fr;gap:38px 26px;margin-top:34px}.mar{display:none}}
+@media(max-width:560px){.msteps{grid-template-columns:1fr}}
+
+/* method v2: one hairline that draws itself, steps light up as it reaches them */
+.msteps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 30px;margin-top:64px;padding-top:34px}
+.mline{position:absolute;left:0;right:0;top:4px;height:1px;background:linear-gradient(90deg,#e9a07a,#6a655d 45%,#3d3a35);transform-origin:left;transform:scaleX(0)}
+.mhead{position:absolute;right:0;top:0;width:9px;height:9px;border-top:1px solid #6a655d;border-right:1px solid #6a655d;transform:rotate(45deg) scale(0);opacity:0;margin-top:0}
+.slide.on .mline{animation:drawL 2.6s cubic-bezier(.65,0,.3,1) .5s both}
+.slide.on .mhead{animation:headIn .5s ease 3.0s both}
+@keyframes drawL{to{transform:scaleX(1)}}
+@keyframes headIn{to{opacity:1;transform:rotate(45deg) scale(1)}}
+.mst{position:relative;opacity:0}
+.slide.on .mst{animation:stepIn 1.1s cubic-bezier(.16,1,.3,1) calc(.55s + var(--k)*.62s) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.mdot{position:absolute;left:0;top:-30px;width:9px;height:9px;border-radius:50%;background:#0d0c0b;box-shadow:0 0 0 1px #6a655d;transition:none}
+.slide.on .mdot{animation:dotOn .6s ease calc(.55s + var(--k)*.62s) both}
+@keyframes dotOn{to{background:#e9a07a;box-shadow:0 0 0 1px #e9a07a,0 0 14px 2px #e9a07a55}}
+.mmeta{display:flex;align-items:center;gap:10px;color:#a8a39b;margin-bottom:18px}
+.mmeta svg{width:20px;height:20px;color:#c9835f}
+.mmeta span{font:400 12px var(--mono);letter-spacing:.12em;color:#7c776f}
+.mst h3{margin:0;color:#ecE8e1;font-size:clamp(1.2rem,1.75vw,1.55rem);line-height:1.16;font-weight:500;letter-spacing:-.025em}
+.mst p{margin:12px 0 0;color:#7f7b74;font-size:14.5px;line-height:1.6;max-width:15em}
+@media(max-width:999.98px){.msteps{grid-template-columns:1fr 1fr;gap:44px 26px;margin-top:44px}.mline,.mhead{display:none}.mdot{display:none}.msteps{padding-top:0}}
+@media(max-width:560px){.msteps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mline{transform:none}.mhead{opacity:1;transform:rotate(45deg)}.mst{opacity:1}}
+/* darker tone */
+.pst .chev,.pst .cv:last-child .chev{background-image:linear-gradient(135deg,#b8714a,#a64a4a)!important}
+.pst .chev.on,.pst .cv.on .chev{color:#1a0c08}
 /* text motion */
 .stitle h2{background:none!important;-webkit-text-fill-color:initial!important}
 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em 0;margin-bottom:-.14em}
@@ -308,10 +347,7 @@ footer{box-shadow:none}
 <div class="source reveal"><span class="qlabel">Data source</span><p class="bigsrc"><b>Kaggle · KieranPoc’s Steam reviews dataset.</b> Collected with the Steam Reviews API. We used the file with weighted score above 0.8.</p></div>
 <div class="cards games"><div class="game-slot" data-order="0"><article class="game card reveal" id="game-0" style="--tone:rgba(255,107,107,.28);--corner:0% 0%;--d:0.0s"><h3>Counter-Strike 2</h3><div class="collected mono"><span data-value="3017" data-int>3,017</span> reviews collected</div></article></div><div class="game-slot" data-order="1"><article class="game card reveal" id="game-1" style="--tone:rgba(247,180,90,.26);--corner:100% 0%;--d:0.12s"><h3>PUBG</h3><div class="collected mono"><span data-value="2404" data-int>2,404</span> collected · <span data-value="2402" data-int>2,402</span> labeled</div></article></div><div class="game-slot" data-order="2"><article class="game card reveal" id="game-2" style="--tone:rgba(255,122,160,.26);--corner:0% 0%;--d:0.24s"><h3>GTA V</h3><div class="collected mono"><span data-value="1944" data-int>1,944</span> reviews collected</div></article></div></div>
 <div class="nums three center"><div class="num reveal" style="--d:0s"><b><span data-value="7365" data-int>7,365</span></b><span>reviews collected</span></div><div class="num reveal" style="--d:.08s"><b><span data-value="7363" data-int>7,363</span></b><span>labeled, two empty skipped</span></div><div class="num reveal" style="--d:.16s"><b>80%</b><span>not in English. Gemini reads the original.</span></div></div>
-<button type="button" class="nx" data-go="method">Next: Method →</button></article><article class="slide" data-id="method" hidden><div class="stitle"><h2>Method</h2><p>From references to a tested codebook.</p></div>
-<div class="chevs"><div class="cv reveal" style="--d:0s"><div class="chev"><i>1</i><b>References</b></div><p>Kowert (2020) for toxicity, Van Hee et al. (2018) for irony.</p></div><div class="cv reveal" style="--d:.08s"><div class="chev"><i>2</i><b>Codebook</b></div><p>Two yes-or-no rules: toxicity and irony.</p></div><div class="cv reveal" style="--d:.16s"><div class="chev"><i>3</i><b>90-review test</b></div><p>30 reviews per game, read blind.</p></div><div class="cv reveal" style="--d:.24s"><div class="chev"><i>4</i><b>Second annotator</b></div><p>The same 90, labeled separately, then compared.</p></div></div>
-<p class="foot reveal">Irony includes sarcasm. Humor, exaggeration or swearing alone does not count.</p>
-<button type="button" class="nx" data-go="agreement">Next: Agreement →</button></article><article class="slide" data-id="agreement" hidden><div class="stitle"><h2>Agreement</h2><p>Our two annotators agreed, so Gemini labeled all 7,363 reviews. Cohen’s kappa, before any rule change.</p></div>
+<button type="button" class="nx" data-go="method">Next: Method →</button></article><article class="slide" data-id="method" hidden><div class="stitle"><h2>Method</h2><p>From references to a tested codebook.</p></div><div class="msteps"><i class="mline"></i><i class="mhead"></i><div class="mst" style="--k:0"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H19v-5"/></svg><span>01</span></div><h3>Gather references</h3><p>Kowert (2020) for toxicity, Van Hee et al. (2018) for irony.</p></div><div class="mst" style="--k:1"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>02</span></div><h3>Write a codebook</h3><p>Two yes-or-no rules: toxicity and irony.</p></div><div class="mst" style="--k:2"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg><span>03</span></div><h3>Test on 90 reviews</h3><p>30 reviews per game, read blind.</p></div><div class="mst" style="--k:3"><span class="mdot"></span><div class="mmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6-.2 4.2 1.3 4.6 4.3"/></svg><span>04</span></div><h3>Add a second annotator</h3><p>The same 90, labeled separately, then compared.</p></div></div><p class="foot reveal">Irony includes sarcasm. Humor, exaggeration or swearing alone does not count.</p><button type="button" class="nx" data-go="agreement">Next: Agreement →</button></article><article class="slide" data-id="agreement" hidden><div class="stitle"><h2>Agreement</h2><p>Our two annotators agreed, so Gemini labeled all 7,363 reviews. Cohen’s kappa, before any rule change.</p></div>
 
 <div class="nums three"><div class="num reveal" style="--d:0s"><b>0.845</b><span>toxicity agreement, 89 reviews</span></div><div class="num reveal" style="--d:.08s"><b>0.903</b><span>irony agreement, 83 reviews</span></div><div class="num reveal hot" style="--d:.16s"><b>7,363</b><span>reviews labeled by Gemini, one by one</span></div></div>
 <p class="foot reveal">Human vs human: it checks the codebook, not Gemini. Gemini 3.5 Flash Lite, temperature 0, original language, a label and a reason per question.</p>
