@@ -1,0 +1,90 @@
+
+==================================================
+STAGE: 1 (Topic Identification)
+==================================================
+Total Jobs Processed:     38
+Total API Calls Made:     42
+Total Succeeded:          38
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      4
+Total Delay (seconds):    210.02
+Jobs with delay:          22
+Total delay (wall-clock): 105.00s (1.75 mins)
+Total stage duration:     107.29s (1.79 mins)
+
+==================================================
+STAGE: 2 (Topic Categorization)
+==================================================
+Total Jobs Processed:     40
+Total API Calls Made:     42
+Total Succeeded:          40
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      2
+Total Delay (seconds):    114.01
+Jobs with delay:          34
+Total delay (wall-clock): 57.00s
+Total stage duration:     59.54s
+
+==================================================
+STAGE: 3 (Quote Extraction)
+==================================================
+Total Jobs Processed:     242
+Total API Calls Made:     542
+Total Succeeded:          242
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      298
+Total Delay (seconds):    24653.65
+Jobs with delay:          230
+Total delay (wall-clock): 234.04s (3.90 mins)
+Total stage duration:     239.65s (3.99 mins)
+
+==================================================
+STAGE: 4 (Opinion Identification)
+==================================================
+Total Jobs Processed:     8
+Total API Calls Made:     8
+Total Succeeded:          8
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      0
+Total Delay (seconds):    0.00
+Jobs with delay:          2
+Total delay (wall-clock): 0.00s
+Total stage duration:     1.68s
+
+==================================================
+STAGE: 5 (Opinion Categorization)
+==================================================
+Total Jobs Processed:     72
+Total API Calls Made:     100
+Total Succeeded:          72
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      28
+Total Delay (seconds):    2720.01
+Jobs with delay:          58
+Total delay (wall-clock): 116.00s (1.93 mins)
+Total stage duration:     717.36s (11.96 mins)
+
+==================================================
+STAGE: 6 (Opinion Evaluation)
+==================================================
+Total Jobs Processed:     320
+Total API Calls Made:     718
+Total Succeeded:          320
+Total Failed:             0
+Reached Max Retries:      0
+Hit 503 (Unavailable):    0
+Hit 429 (Exhausted):      398
+Total Delay (seconds):    32903.99
+Jobs with delay:          272
+Total delay (wall-clock): 586.08s (9.77 mins)
+Total stage duration:     594.77s (9.91 mins)

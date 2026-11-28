@@ -1,0 +1,1 @@
+These are Steam reviews of shooter games (Counter-Strike 2, PUBG, GTA V), in many languages. Every review was already labeled as toxic. Group them by the KIND of toxicity (for example who is attacked and how), not by the game or by general complaints. Try to keep the topics broad: about 4 top-level topics.
