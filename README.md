@@ -35,7 +35,8 @@ Never commit `.env`.
 ├── README.md        this file
 ├── index.html       the project website (GitHub Pages): the summary page, text and numbers are written in the file
 ├── details.html     full details and backup page (every number, rule and caveat)
-├── alt.html         the alternative site; it reads content.md and renders it
+├── alt.html         the earlier version of the site (the previous index.html)
+├── alt-content.html the content.md-driven alternative site; it reads content.md and renders it
 ├── content.md       the text of alt.html; editing it does not change index.html
 ├── notebooks/       analysis, in run order (below)
 ├── scripts/         labeling code the notebooks call
@@ -85,7 +86,7 @@ Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retri
 
 ## Final project website
 
-The site is `index.html` (the summary) and `details.html` (the full details). Their text and numbers are written directly in the files, so to change them edit the HTML and push to `main`. If a number changes, update it in both files. The alternative version, `alt.html`, reads `content.md` and renders it, so editing `content.md` only changes that page. GitHub Pages updates in 1 to 2 minutes. The site is public, so do not put restricted data or credentials in any of these files.
+The site is `index.html` (the four-tab presentation) and `details.html` (the full details); `alt.html` is the earlier version of the site. Their text and numbers are written directly in the files, so to change them edit the HTML and push to `main`. If a number changes, update it in both files. The content-driven version, `alt-content.html`, reads `content.md` and renders it, so editing `content.md` only changes that page. GitHub Pages updates in 1 to 2 minutes. The site is public, so do not put restricted data or credentials in any of these files.
 
 ## Before submitting
 
