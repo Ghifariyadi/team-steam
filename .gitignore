@@ -18,3 +18,4 @@ __pycache__/
 # Project data that should stay local
 data/private/
 data/raw/
+sensemaker_tools/
