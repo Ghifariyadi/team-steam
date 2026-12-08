@@ -4,6 +4,20 @@ This folder lets anyone run our analysis again without touching our own notebook
 
 Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub). It also holds `mode.json`, the small file where 02 remembers your choice.
 
+## What each notebook is for
+
+Each notebook answers one question. They run in order because each one uses the result of the one before (01 stands alone).
+
+| Notebook | The question it answers | What you should see | On the website? |
+|---|---|---|---|
+| `01_kappa_test` | Can we trust the human labels? Do the two sets of human labels agree? | Cohen's kappa: toxicity 0.845, irony 0.903 | Yes, the agreement slide |
+| `02_scale_up` | What does Gemini label for every review (first pass), and does it match the humans on a 10-review trial? | 7,363 reviews labeled, 47.5% flagged toxic | Yes, the 47.5% |
+| `03_harm_recheck` | Is 47.5% too high? A review that only complains about cheating should not count as toxic. We ask Gemini again about the flagged ones with that one extra rule | 47.5% drops to 22.7% (1,669 reviews). Also rebuilds the master table | Yes, the main result |
+| `04_toxic_evidence` | Why is each toxic review toxic? Gemini points at the exact words, their type (insult, identity attack, threat, ...) and who they are aimed at | 94% of toxic reviews have a quote that really is in the review. Insult at a person is the most common type (49%) | No. It checks and describes the labels |
+| `05_sensemaker_topics` | What kinds of toxicity show up? Google's Sensemaker groups the toxic reviews into topics | 4 main topics plus "Other" (34 / 26 / 24 / 13 / 3 on 100 reviews) | Yes, the topics slide |
+
+Where each one reads from: 02 uses the review list and the human labels. 03 uses the labels from 02. 04 uses the result of 03. 05 uses the result of 03, and 04 only for the comparison table in its section 6.
+
 ## Quick start
 
 ```bash
