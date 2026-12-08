@@ -1,6 +1,6 @@
 # Reproducible notebooks
 
-This folder lets anyone run our analysis again without touching our own notebooks or our data. The notebooks here are copies of the ones in `notebooks/`, in the same order we used them, with a few changes so that **Run All** works.
+This folder lets anyone run our analysis again without touching our own notebooks or our data. The notebooks here are tidier copies of the ones in `notebooks/`, in the same order we used them, with a few changes so that **Run All** works. They are neater to read than our originals, which are the ones that produced the numbers.
 
 Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub). It also holds `mode.json`, the small file where 02 remembers your choice.
 
@@ -42,7 +42,7 @@ To call Gemini again (see the switch below) you also need `python-dotenv`, which
 uv pip install python-dotenv
 ```
 
-**How long it takes.** Saved results (default): a few minutes for all five. Calling Gemini again: about 1 hour in our run (`02` 42 min for 7,365 reviews, `03` 14 min for 3,520, `04` 4 min for 1,662, `01` seconds). A full Sensemaker re-run in `05` did not finish in our test because of API quota (see below). Times depend on Gemini's rate limits.
+**How long it takes.** Saved results (default): a few minutes for all five. Calling Gemini again: about 1 hour in our run (`02` 42 min for 7,365 reviews, `03` 14 min for 3,520, `04` 4 min for 1,662, `01` seconds). The Sensemaker re-run in `05` did not succeed in our test because of API quota (see below); Sensemaker did work in our original project run. Times depend on Gemini's rate limits.
 
 By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
 
@@ -97,7 +97,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 ## Know before you re-run Gemini
 
 - Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
-- **05 is the hard one to re-run.** Sensemaker is Google's own tool (downloaded into `export_reproducible/sensemaker_tools`, with its own virtual environment; needs internet and git). It can only call Gemini with an API key, not through Vertex AI, so it uses the AI Studio quota. On our key (tier 1), `gemini-3.5-flash-lite` allowed 15 requests per minute and a limited number per day. Our re-run got through the setup and the topic step, then hit 429 (quota) and 503 (busy) errors and paused until the daily limit reset; trying `gemini-3.5-flash` gave 402 (no prepaid credit). **We did not get a full re-run to finish.** That is why `05` shows our saved Sensemaker output by default. It is your choice: leave `RERUN_SENSEMAKER = False` in `05` (default) to use our saved output, or set it to `True` to run it yourself (run 02, 03 and 04 with `RERUN_GEMINI = True` first). If it fails on quota, set it back to `False`. Check your limits at https://aistudio.google.com/rate-limit first. `02` to `04` ran through Vertex AI in our run, which has its own quota.
+- **05 is the hard one to re-run.** Sensemaker is Google's own tool (downloaded into `export_reproducible/sensemaker_tools`, with its own virtual environment; needs internet and git). It can only call Gemini with an API key, not through Vertex AI, so it uses the AI Studio quota. On our key (tier 1), `gemini-3.5-flash-lite` allowed 15 requests per minute and a limited number per day. Our re-run got through the setup and the topic step, then hit 429 (quota) and 503 (busy) errors and paused until the daily limit reset; trying `gemini-3.5-flash` gave 402 (no prepaid credit). **This re-run did not succeed in our test.** Sensemaker did work when we ran the original project (`notebooks/sensemaker_topics.ipynb`), and that is the output on the website. That is why `05` shows our saved Sensemaker output by default. It is your choice: leave `RERUN_SENSEMAKER = False` in `05` (default) to use our saved output, or set it to `True` to run it yourself (run 02, 03 and 04 with `RERUN_GEMINI = True` first). If it fails on quota, set it back to `False`. Check your limits at https://aistudio.google.com/rate-limit first. `02` to `04` ran through Vertex AI in our run, which has its own quota.
 - Calling Gemini needs `uv pip install python-dotenv` once (it is not in `uv.lock`) and `GEMINI_API_KEY` in `.env` in the repo root. Without the package, 02 stops with `No module named 'dotenv'`.
 - Never commit `.env`.
 

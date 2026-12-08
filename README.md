@@ -35,13 +35,13 @@ Never commit `.env`. Re-running Sensemaker (`05`) is optional and separate from 
 
 **How long it takes:**
 - **Saved results (default):** a few minutes for all five notebooks, because it only reads our files.
-- **Calling Gemini again:** about 1 hour in our run. `02` took 42 min (7,365 reviews), `03` 14 min (3,520) and `04` 4 min (1,662). `01` takes seconds. A full Sensemaker re-run in `05` did not finish in our test: it can only use an API key (no Vertex AI) and hit the quota, so `05` uses our saved Sensemaker output by default. Times depend on Gemini's rate limits. To test first, set `LABEL_LIMIT = 50` in `02` and `SAMPLE = 100` in `03`.
+- **Calling Gemini again:** about 1 hour in our run. `02` took 42 min (7,365 reviews), `03` 14 min (3,520) and `04` 4 min (1,662). `01` takes seconds. The Sensemaker re-run in `05` did not succeed in our test because it hit the API quota (it can only use an API key, not Vertex AI). Sensemaker did work in our original project run, and that is the output on the website, so `05` shows that saved output by default. Times depend on Gemini's rate limits. To test first, set `LABEL_LIMIT = 50` in `02` and `SAMPLE = 100` in `03`.
 
 **If a notebook or pipeline fails,** let Muhammad Ghifariyadi know: ghifariyadi@berkeley.edu or ghifariyadi.muhammad@gmail.com.
 
 ## Reference: our original notebooks (`notebooks/`)
 
-These produced our numbers. They are **a reference, not what you run**: each has a Run-All copy in `notebooks/reproducible/` (`01_` to `05_`). If something in the reproducible copy looks off, check how it was done in the original here.
+These produced our numbers. They are **a reference, not what you run**: each has a tidier Run-All copy in `notebooks/reproducible/` (`01_` to `05_`), which is easier to read. If something in the reproducible copy looks off, check how it was done in the original here.
 
 - `kappa_test.ipynb`: kappa between the two sets of human labels on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`).
 - `scale_up.ipynb`: tests Gemini on 10 reviews, then labels all 7,363 (first pass, 47.5% toxic). Output `data/gemini_labels_*.csv`; every label is cached in `data/gemini_full_*.jsonl`, so a re-run costs nothing.
