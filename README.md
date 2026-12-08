@@ -6,26 +6,24 @@ Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, M
 
 *This section is only to help with grading and will be removed afterwards. After that, this repository stays up as a portfolio project for job seeking.*
 
-On the [website](https://ghifariyadi.github.io/team-steam/) (each link opens that section):
+Grading checklist. Each item links to where it is.
 
-| Required | Where |
-|---|---|
-| Research question and motivation | [Overview](https://ghifariyadi.github.io/team-steam/#overview) |
-| Data source, unit, access | [Data](https://ghifariyadi.github.io/team-steam/#data-method) |
-| Methods, parameters, validation | [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck) |
-| Findings | [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics) |
-| Interpretation, limitations, what we cannot claim | [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation) |
-| Reproducibility, repository | [Reproducibility](https://ghifariyadi.github.io/team-steam/#repro) |
-| References | [Method & codebook](https://ghifariyadi.github.io/team-steam/#method) (literature behind the codebook), [Data](https://ghifariyadi.github.io/team-steam/#data-method) (Kaggle dataset) |
+**Website** ([open it](https://ghifariyadi.github.io/team-steam/))
 
-In this repository:
+- [x] Research question and social-science motivation: [Overview](https://ghifariyadi.github.io/team-steam/#overview)
+- [x] Data source, provenance, unit of analysis, coverage, access, ethics: [Data](https://ghifariyadi.github.io/team-steam/#data-method)
+- [x] Methods (preprocessing, parameters, comparisons, validation): [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck)
+- [x] Findings with figures or tables: [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics)
+- [x] Interpretation, social-science implications, limitations, claims the evidence does not support: [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation)
+- [x] Reproducibility, repository link, references: [Reproducibility](https://ghifariyadi.github.io/team-steam/#repro), references in [Method & codebook](https://ghifariyadi.github.io/team-steam/#method)
 
-| Required | Where |
-|---|---|
-| Run order and setup | [Run the code](#run-the-code) below, then [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`) |
-| Notebooks and scripts | [`notebooks/reproducible/`](notebooks/reproducible/) (what you run), [`scripts/`](scripts/) (labeling code), [`prompts/`](prompts/) (codebook and rules) |
-| Pinned environment | [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example) |
-| Data and outputs | [`data/`](data/) (our saved results, never overwritten by the notebooks) |
+**Repository**
+
+- [x] README with setup and the actual run order: [Run the code](#run-the-code) below and [`notebooks/reproducible/README.md`](notebooks/reproducible/README.md)
+- [x] Organized notebooks and scripts with distinct roles: [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`, one question each), [`scripts/`](scripts/), [`prompts/`](prompts/)
+- [x] Pinned environment and safe data access: [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example). The Kaggle data can be downloaded again, see [Run the code](#run-the-code)
+- [x] Code and outputs agree with the website: kappa in `01`, the 47.5% in `02`, the 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
+- [x] No credentials, restricted data, or accidental large files: `.env` is not committed (only `.env.example`), the data is a public Kaggle dataset, the largest file is 16 MB
 
 ## The project
 
