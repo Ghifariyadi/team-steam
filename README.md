@@ -82,4 +82,4 @@ Other folders: `data/` (all labels, evidence and caches), `index.html` (the webs
 
 ## Website
 
-`index.html` is the site (GitHub Pages). Its numbers are written in the file and come from `data/gemini_labels_final_*.csv` and `data/sensemaker_topics/out_100/`. The toxic-words results are only in `archive/details.html` (open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`). To change a number, edit the HTML and push to `main`; Pages updates in 1 to 2 minutes. The site is public, so no restricted data or credentials in these files.
+`index.html` is the site (GitHub Pages). Its numbers are written in the file and come from `data/gemini_labels_final_*.csv` and `data/sensemaker_topics/out_100/`. The toxic-words results are only in `archive/details.html` (open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`). The site is public, so no restricted data or credentials in these files.
