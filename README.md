@@ -23,7 +23,7 @@ Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, M
 
 ## Run the code
 
-To run everything, go straight to `notebooks/reproducible/`: pick the `.venv` environment as the notebook kernel, then Run All `01` to `05` in order. There is no need to open the original notebooks. By default it reuses our saved Gemini results: **no API key, no cost, and nothing in `data/` changes** (new files go to `notebooks/reproducible/export_reproducible/`). The switch to call Gemini again, or to use your own data, is in the first cell of `02`. Details: [notebooks/reproducible/README.md](notebooks/reproducible/README.md).
+**Run the code only from `notebooks/reproducible/`**: pick the `.venv` environment as the notebook kernel, then Run All `01` to `05` in order. The original notebooks in `notebooks/` are kept only as a reference (see below), so there is no need to run them. By default it reuses our saved Gemini results: **no API key, no cost, and nothing in `data/` changes** (new files go to `notebooks/reproducible/export_reproducible/`). The switch to call Gemini again, or to use your own data, is in the first cell of `02`. Details: [notebooks/reproducible/README.md](notebooks/reproducible/README.md).
 
 ```bash
 uv sync --frozen                              # the environment (needs uv and Python 3.13: https://docs.astral.sh/uv/)
@@ -41,7 +41,7 @@ Never commit `.env`. Re-running Sensemaker (`05`) is optional and separate from 
 
 ## Reference: our original notebooks (`notebooks/`)
 
-These produced our numbers. Each has a Run-All copy in `notebooks/reproducible/` (`01_` to `05_`).
+These produced our numbers. They are **a reference, not what you run**: each has a Run-All copy in `notebooks/reproducible/` (`01_` to `05_`). If something in the reproducible copy looks off, check how it was done in the original here.
 
 - `kappa_test.ipynb`: kappa between the two sets of human labels on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`).
 - `scale_up.ipynb`: tests Gemini on 10 reviews, then labels all 7,363 (first pass, 47.5% toxic). Output `data/gemini_labels_*.csv`; every label is cached in `data/gemini_full_*.jsonl`, so a re-run costs nothing.
