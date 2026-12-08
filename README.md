@@ -41,6 +41,7 @@ The Sensemaker notebook needs `GEMINI_API_KEY` in `.env`. It clones Sensemaker i
 ├── alt-content.html the content.md-driven alternative site; it reads content.md and renders it
 ├── content.md       the text of alt.html; editing it does not change index.html
 ├── notebooks/       analysis, in run order (below)
+│   └── reproducible/   copies of the notebooks that anyone can Run All without touching our files (see its README)
 ├── scripts/         labeling code the notebooks call
 ├── prompts/         the codebook, the cheating rule, the toxic-words prompt and the Sensemaker context
 ├── data/            human labels, Gemini labels, toxic-words evidence, Sensemaker output and caches
@@ -54,10 +55,11 @@ The Sensemaker notebook needs `GEMINI_API_KEY` in `.env`. It clones Sensemaker i
 
 1. `notebooks/kappa_test.ipynb` measures how well the two sets of human labels agree on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`, one file per set).
 2. `notebooks/scale_up.ipynb` loads the dataset, tests Gemini on 10 reviews, and labels all reviews (first pass). Its last cells add the toxicity re-label summary. Output: `data/gemini_labels_gemini-3.5-flash-lite.csv`. Every finished label is cached in `data/gemini_full_*.jsonl`, so a re-run skips what is saved and costs nothing.
-3. `notebooks/harm_recheck.ipynb` re-asks Gemini about the 3,499 reviews labeled toxic, with the full codebook plus the cheating rule (`prompts/cheating_rule.txt`). Output: `data/gemini_harm_recheck_gemini-3.5-flash-lite.csv` and `.jsonl`. It does not change the first-pass files. Set `SAMPLE = 100` for a quick test, `None` for all. The master table `data/gemini_labels_final_*.csv` (first-pass label, re-check label and final label for all 7,363 reviews) is committed, but no notebook writes it yet.
+3. `notebooks/harm_recheck.ipynb` re-asks Gemini about the 3,499 reviews labeled toxic, with the full codebook plus the cheating rule (`prompts/cheating_rule.txt`). Output: `data/gemini_harm_recheck_gemini-3.5-flash-lite.csv` and `.jsonl`. It does not change the first-pass files. Set `SAMPLE = 100` for a quick test, `None` for all. The master table `data/gemini_labels_final_*.csv` (first-pass label, re-check label and final label for all 7,363 reviews) is committed. The original notebooks do not write it; `notebooks/reproducible/03_harm_recheck.ipynb` rebuilds it.
 4. `notebooks/toxic_evidence.ipynb` asks Gemini, for each of the 1,669 reviews that are still toxic, for up to 3 exact words or phrases, a type and a target (`prompts/toxic_evidence.txt`). Output: `data/toxic_evidence/` (one row per quote, plus a 30-row spot-check file for a human to fill in).
 5. `notebooks/sensemaker_topics.ipynb` runs Google's Sensemaker on the toxic reviews to find topics (it reads `data/gemini_harm_recheck_*.csv` and keeps `harm_mention_v2 == "yes"`). Set `SAMPLE = 100` for a test (the run shown on the website) or `None` for all 1,669. Output: `data/sensemaker_topics/out_<N>/`. The free Gemini quota hit rate limits many times in the 100-review run, so a paid key is safer for the full run.
-6. The website numbers come from `data/gemini_labels_final_*.csv`, `data/toxic_evidence/` and `data/sensemaker_topics/out_100/`, and are written into `index.html`, `details.html` and `content.md`.
+6. To run all of this again without touching our notebooks or `data/`, use `notebooks/reproducible/`. By default it reuses our saved Gemini results (no API key), and it writes new files only to `notebooks/reproducible/export_reproducible/`. Its README explains how to switch to other data.
+7. The website numbers come from `data/gemini_labels_final_*.csv`, `data/toxic_evidence/` and `data/sensemaker_topics/out_100/`, and are written into `index.html`, `details.html` and `content.md`.
 
 Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retries, cache). `scripts/harm_recheck.py` runs the toxicity re-check. `scripts/toxic_evidence.py` runs the toxic-words pass.
 
@@ -115,7 +117,7 @@ The site is `index.html` (the four-tab presentation) and `details.html` (the ful
 
 - [ ] Fill in the 30-row spot-check `data/toxic_evidence/toxic_evidence_spotcheck_*.csv` (the `human_ok` column is empty).
 - [ ] Run Sensemaker on all 1,669 toxic reviews (`SAMPLE = None`). The website shows the 100-review run.
-- [ ] Add the notebook cell that writes `data/gemini_labels_final_*.csv`, so the master table can be rebuilt.
+- [x] Rebuild `data/gemini_labels_final_*.csv` from the notebooks (done in `notebooks/reproducible/03_harm_recheck.ipynb`; not added to the original notebooks).
 - [ ] Check Gemini against a human on a random sample of the full run, including non-English reviews.
 - [ ] Decide whether to keep or drop the gender and age label (the label is still in the data; the research question on the website no longer mentions it).
 - [ ] Have a teammate read the 161 non-cheating reviews that changed in the re-check (see `data/gemini_harm_recheck_*.csv`, where `harm_mention_v2` is `no` and the review does not mention cheating).
