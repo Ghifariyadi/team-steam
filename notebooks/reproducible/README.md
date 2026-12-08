@@ -97,7 +97,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 ## Know before you re-run Gemini
 
 - Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
-- 05 downloads Sensemaker (needs internet and git) into `export_reproducible/sensemaker_tools` and makes its own virtual environment there. Free Gemini quota hit rate limits a lot for us, so a paid key is safer.
+- 05 downloads Sensemaker (needs internet and git) into `export_reproducible/sensemaker_tools` and makes its own virtual environment there. On our free AI Studio key, `gemini-3.5-flash-lite` allowed 15 requests per minute and a limited number per day. Sensemaker went over the per-minute limit (429 errors, it retries by itself) and then used up the daily limit, which resets at midnight Pacific time, so a paid key is safer. `02` to `04` ran through Vertex AI in our run, which has its own quota.
 - Calling Gemini needs `uv pip install python-dotenv` once (it is not in `uv.lock`) and `GEMINI_API_KEY` in `.env` in the repo root. Without the package, 02 stops with `No module named 'dotenv'`.
 - Never commit `.env`.
 
