@@ -88,6 +88,12 @@ Things to know:
 
 Notebook 03 also checks that the rebuilt master table is the same as our saved one in `data/`.
 
+## Running again
+
+- **Default mode:** only `mode.json`, the master table and the spot-check file are written again, with the same content.
+- **`RERUN_GEMINI = True`:** every Gemini answer is cached in `export_reproducible/` (`gemini_full_*.jsonl` for 02, `gemini_harm_recheck_*.jsonl` for 03, `toxic_evidence/*.jsonl` for 04). A second run skips what is already there, so it costs nothing and the csv files are written again from the cache.
+- **For a fresh run from zero:** delete the `export_reproducible/` folder first. Do this too when you change the model or `DATA_SOURCE`, so old cache files are not reused.
+
 ## Know before you re-run Gemini
 
 - Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
