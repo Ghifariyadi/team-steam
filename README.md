@@ -72,7 +72,7 @@ These produced our numbers. They are **a reference, not what you run**: each has
 
 - `kappa_test.ipynb`: kappa between the two sets of human labels on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`).
 - `scale_up.ipynb`: tests Gemini on 10 reviews, then labels all 7,363 (first pass, 47.5% toxic). Output `data/gemini_labels_*.csv`; every label is cached in `data/gemini_full_*.jsonl`, so a re-run costs nothing.
-- `harm_recheck.ipynb`: re-asks about the 3,499 toxic reviews with the cheating rule; 1,669 stay toxic (22.7%). Output `data/gemini_harm_recheck_*.csv`. The master table `data/gemini_labels_final_*.csv` (first-pass, re-check and final label) is rebuilt by `reproducible/03_harm_recheck.ipynb`.
+- `harm_recheck.ipynb`: re-asks about the 3,499 toxic reviews with the cheating rule; 1,669 stay toxic (22.7%). Section 7 gives toxicity by recommendation and by irony (Findings slide). Output `data/gemini_harm_recheck_*.csv`. The master table `data/gemini_labels_final_*.csv` (first-pass, re-check and final label) is rebuilt by `reproducible/03_harm_recheck.ipynb`.
 - `toxic_evidence.ipynb`: for the 1,669, up to 3 exact toxic phrases with a type and a target. Output `data/toxic_evidence/`, plus a 30-row spot-check file for a human to fill in.
 - `sensemaker_topics.ipynb`: Sensemaker topics for the toxic reviews. `SAMPLE = 100` is the run on the website. Output `data/sensemaker_topics/out_<N>/`. The free Gemini quota hit rate limits, so use a paid key for the full run.
 - `scripts/`: `steam_labeling.py` (labeling with parallel requests, retries and cache), `harm_recheck.py` (re-check), `toxic_evidence.py` (toxic words).

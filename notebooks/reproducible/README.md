@@ -107,6 +107,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 - Gemini cells only run when `RERUN_GEMINI = True`. Otherwise the saved results are loaded.
 - `02`: the bare `pip install` cells are gone (`uv sync --frozen` does it). Kaggle is only used when `DATA_SOURCE = "kaggle"`; that one needs `uv pip install "kagglehub[pandas-datasets]"`.
 - `03`: new last section that rebuilds the master table. The original notebooks never wrote it.
+- `03`: one more section (8) with the toxicity by recommendation and by irony tables from the Findings slide. The same section is in `notebooks/harm_recheck.ipynb` (section 7).
 - `05`: two scratch cells that could not run (an undefined `f` and `checks`) were removed or fixed.
 - Stored outputs are cleared so the notebooks are small and show what your own run produces.
 
