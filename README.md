@@ -4,7 +4,7 @@ Final project for COMPSS 211A (UC Berkeley). Website: **https://ghifariyadi.gith
 
 ## Project overview
 
-- **Research question:** How often do Steam reviews of Counter-Strike 2, PUBG and GTA V mention toxicity or use irony, and can Gemini label them reliably from a written codebook?
+- **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less? We study 7,365 reviews of Counter-Strike 2, PUBG and GTA V, labeled by Gemini from a written codebook.
 - **Team members:** Richard, Josh, Ghif
 - **Unit of analysis:** One Steam game review
 - **Data source:** KieranPoc's Kaggle Steam reviews dataset (`weighted_score_above_08.csv`), loaded with `kagglehub`. We keep three games: 7,365 reviews (7,363 have text and get a label). About 80% are not in English.
@@ -106,5 +106,5 @@ The site is `index.html` (the four-tab presentation) and `details.html` (the ful
 ### Project to-do
 
 - [ ] Check Gemini against a human on a random sample of the full run, including non-English reviews.
-- [ ] Decide whether to keep or drop the gender and age label (the website still mentions it in the question and the intro).
+- [ ] Decide whether to keep or drop the gender and age label (the label is still in the data; the research question on the website no longer mentions it).
 - [ ] Have a teammate read the 161 non-cheating reviews that changed in the re-check (see `data/gemini_harm_recheck_*.csv`, where `harm_mention_v2` is `no` and the review does not mention cheating).
