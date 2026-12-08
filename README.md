@@ -8,22 +8,22 @@ Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, M
 
 Where each requirement is. Each item links to its source.
 
-**Website** ([open it](https://ghifariyadi.github.io/team-steam/))
+**The website must include** ([open it](https://ghifariyadi.github.io/team-steam/))
 
-- Research question and social-science motivation: [Overview](https://ghifariyadi.github.io/team-steam/#overview)
-- Data source, provenance, unit of analysis, coverage, access, ethics: [Data](https://ghifariyadi.github.io/team-steam/#data-method)
-- Methods (preprocessing, parameters, comparisons, validation): [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck)
-- Findings with figures or tables: [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics)
-- Interpretation, social-science implications, limitations, claims the evidence does not support: [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation)
-- Reproducibility, repository link, references: [Reproducibility](https://ghifariyadi.github.io/team-steam/#repro), references in [Method & codebook](https://ghifariyadi.github.io/team-steam/#method)
+- The research question and social-science motivation: [Overview](https://ghifariyadi.github.io/team-steam/#overview)
+- The data source, provenance, unit of analysis, coverage, access, and ethical considerations: [Data](https://ghifariyadi.github.io/team-steam/#data-method)
+- Methods explained clearly, including important preprocessing, parameters, comparisons, and validation checks: [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck)
+- Findings supported by readable figures or tables: [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics)
+- Interpretation, social-science implications, limitations, and claims the evidence does not support: [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation)
+- Reproducibility information, a repository link, and references: [Reproducibility](https://ghifariyadi.github.io/team-steam/#repro), references in [Method & codebook](https://ghifariyadi.github.io/team-steam/#method)
 
-**Repository**
+**The repository must include**
 
-- README with setup and the actual run order: [Run the code](#run-the-code) below and [`notebooks/reproducible/README.md`](notebooks/reproducible/README.md)
-- Notebooks and scripts: [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`), [`scripts/`](scripts/), [`prompts/`](prompts/)
-- Pinned environment and data access: [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example), and [Run the code](#run-the-code) for downloading the Kaggle data again
-- Where the website numbers are computed: kappa in `01`, the 47.5% in `02`, the 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
-- Credentials and data: [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`data/`](data/)
+- A clear README with setup instructions and the actual run order: [Run the code](#run-the-code) below and [`notebooks/reproducible/README.md`](notebooks/reproducible/README.md)
+- Organized notebooks and scripts with distinct, understandable roles: [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`), [`scripts/`](scripts/), [`prompts/`](prompts/)
+- The pinned environment files and safe data-access or reconstruction instructions: [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example), and [Run the code](#run-the-code) for downloading the Kaggle data again
+- Code and outputs that agree with the website: kappa in `01`, the 47.5% in `02`, the 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
+- No credentials, restricted data, or accidental large files: [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`data/`](data/)
 
 ## The project
 
