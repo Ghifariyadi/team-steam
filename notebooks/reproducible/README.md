@@ -40,6 +40,8 @@ To call Gemini again (see the switch below) you also need `python-dotenv`, which
 uv pip install python-dotenv
 ```
 
+**How long it takes.** Saved results (default): a few minutes for all five. Calling Gemini again: about 1 hour in our run (`02` 42 min for 7,365 reviews, `03` 14 min for 3,520, `04` 4 min for 1,662, `01` seconds). We did not time a full Sensemaker re-run in `05`. Times depend on Gemini's rate limits.
+
 By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
 
 ## The switch: saved results or run Gemini again

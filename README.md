@@ -23,7 +23,7 @@ Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, M
 
 ## Run the code
 
-Use `notebooks/reproducible/`. Pick the `.venv` environment as the notebook kernel, then Run All `01` to `05` in order. By default it reuses our saved Gemini results: **no API key, no cost, and nothing in `data/` changes** (new files go to `notebooks/reproducible/export_reproducible/`). The switch to call Gemini again, or to use your own data, is in the first cell of `02`. Details: [notebooks/reproducible/README.md](notebooks/reproducible/README.md).
+To run everything, go straight to `notebooks/reproducible/`: pick the `.venv` environment as the notebook kernel, then Run All `01` to `05` in order. There is no need to open the original notebooks. By default it reuses our saved Gemini results: **no API key, no cost, and nothing in `data/` changes** (new files go to `notebooks/reproducible/export_reproducible/`). The switch to call Gemini again, or to use your own data, is in the first cell of `02`. Details: [notebooks/reproducible/README.md](notebooks/reproducible/README.md).
 
 ```bash
 uv sync --frozen                              # the environment (needs uv and Python 3.13: https://docs.astral.sh/uv/)
@@ -32,6 +32,10 @@ uv pip install "kagglehub[pandas-datasets]"   # only to download the Kaggle data
 ```
 
 Never commit `.env`. Re-running Sensemaker (`05`) also needs internet and git: it clones Sensemaker and sets up its own environment.
+
+**How long it takes:**
+- **Saved results (default):** a few minutes for all five notebooks, because it only reads our files.
+- **Calling Gemini again:** about 1 hour in our run. `02` took 42 min (7,365 reviews), `03` 14 min (3,520) and `04` 4 min (1,662). `01` takes seconds. We did not time a full Sensemaker re-run in `05`. Times depend on Gemini's rate limits. To test first, set `LABEL_LIMIT = 50` in `02` and `SAMPLE = 100` in `03`.
 
 ## Reference: our original notebooks (`notebooks/`)
 
