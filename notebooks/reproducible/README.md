@@ -1,0 +1,80 @@
+# Reproducible notebooks
+
+This folder lets anyone run our analysis again without touching our own notebooks or our data. The notebooks here are copies of the ones in `notebooks/`, in the same order we used them, with a few changes so that **Run All** works.
+
+Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub).
+
+## Quick start
+
+```bash
+uv sync --frozen
+```
+
+Pick the `.venv` environment as the notebook kernel (VS Code: top right of the notebook). Then open the notebooks and press **Run All**, one by one, in this order:
+
+| Notebook | What it does |
+|---|---|
+| `01_kappa_test.ipynb` | Cohen's kappa between the two sets of human labels on the 90-review pilot |
+| `02_scale_up.ipynb` | Loads the reviews, tests Gemini on 10 reviews, labels every review (first pass) |
+| `03_harm_recheck.ipynb` | Re-checks the toxic ones with the cheating rule. Also rebuilds the master table |
+| `04_toxic_evidence.ipynb` | Finds the exact toxic phrases, their type and who they are aimed at |
+| `05_sensemaker_topics.ipynb` | Groups the toxic reviews into topics with Google's Sensemaker |
+
+By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
+
+## Settings
+
+All switches are in `settings.py`. You never need to edit a notebook.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `RERUN_GEMINI` | `False` | `False` = reuse our saved Gemini results. `True` = call Gemini again (needs a key, costs money) |
+| `LABEL_LIMIT` | `None` | Only with `RERUN_GEMINI = True`. How many reviews 02 labels. Try `50` first |
+| `DATA_SOURCE` | `"current"` | `"current"` = our data, `"kaggle"` = download the Kaggle file again, `"own"` = your own csv |
+| `OWN_CSV` | `my_reviews.csv` | Your csv, only used when `DATA_SOURCE = "own"` |
+| `GAMES` | our 3 games | Which games to keep. `None` keeps every game in the file |
+| `HUMAN_LABELS_1`, `HUMAN_LABELS_2` | our two files | The human labels for the kappa test |
+| `GEMINI_MODEL`, `TEMPERATURE` | `gemini-3.5-flash-lite`, `0` | Model settings |
+
+## Using your own data
+
+1. Make a csv with the columns `game`, `review` and `recommendation` (`Recommended` or `Not recommended`). A `language` column is optional.
+2. In `settings.py` set `DATA_SOURCE = "own"`, `OWN_CSV = "path/to/your.csv"`, `GAMES = None` (or your game names) and `RERUN_GEMINI = True`.
+   `RERUN_GEMINI` has to be `True` because we have no saved labels for your data.
+3. Copy `.env.example` to `.env` in the repo root and add `GEMINI_API_KEY`.
+4. Run 02 to 05 in order. Start with `LABEL_LIMIT = 50` to check that everything works. A full run of our 7,365 reviews took about 46 minutes.
+
+Things to know:
+- The row number of your file becomes the review id.
+- Notebook 01 needs two sets of human labels with the columns `case_id`, `toxicity_clean`, `irony_clean`. Change the two paths in `settings.py` or skip 01.
+- The summary tables in 04 have columns for our three games (CS2, GTA V, PUBG). With other games, rename those columns in section 5.
+- The last part of 01 and the last cell of 05 only make sense with our data. They skip themselves when `DATA_SOURCE` is not `"current"`.
+
+## What each mode writes
+
+| Mode | Reads | Writes |
+|---|---|---|
+| `RERUN_GEMINI = False` | `data/` | `export_reproducible/gemini_labels_final_*.csv` (rebuilt master table), the spot-check file in `export_reproducible/toxic_evidence/` |
+| `RERUN_GEMINI = True` | `export_reproducible/` | everything new, in `export_reproducible/`: labels, re-check, evidence, Sensemaker output |
+
+Notebook 03 also checks that the rebuilt master table is the same as our saved one in `data/`.
+
+## Know before you re-run Gemini
+
+- Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
+- 05 downloads Sensemaker (needs internet and git) into `export_reproducible/sensemaker_tools` and makes its own virtual environment there. Free Gemini quota hit rate limits a lot for us, so a paid key is safer.
+- Never commit `.env`.
+
+## What is different from `notebooks/`
+
+- Same cells in the same order. Paths and model settings come from `settings.py`.
+- Gemini cells only run when `RERUN_GEMINI = True`. Otherwise the saved results are loaded.
+- `02`: the bare `pip install` cells are gone (`uv sync --frozen` does it). Kaggle is only used when `DATA_SOURCE = "kaggle"`; that one needs `uv pip install "kagglehub[pandas-datasets]"`.
+- `03`: new last section that rebuilds the master table. The original notebooks never wrote it.
+- `05`: two scratch cells that could not run (an undefined `f` and `checks`) were removed or fixed.
+- Stored outputs are cleared so the notebooks are small and show what your own run produces.
+
+## What we tested
+
+- Default mode (`RERUN_GEMINI = False`), all five notebooks from top to bottom. Our files in `data/` stayed unchanged and the master table matches.
+- `RERUN_GEMINI = True` for 01 to 04 with a stand-in for Gemini, only to check that the code runs and writes to `export_reproducible/`. The real Gemini call, the Kaggle download and the Sensemaker re-run in 05 were not run again.
