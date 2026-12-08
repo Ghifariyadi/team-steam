@@ -24,7 +24,7 @@ HOW TO EDIT THIS FILE (the website reads it automatically)
 
 Richard Zhang, Josh Nelson, Muhammad Ghifariyadi
 
-We label 7,365 Steam reviews of Counter-Strike 2, PUBG and GTA V for toxicity mentions, irony, and references to gender or age. Gemini does the labeling from a written codebook, and two human annotators check the codebook first.
+We label 7,365 Steam reviews of Counter-Strike 2, PUBG and GTA V for toxicity mentions, irony, and references to gender or age. Gemini does the labeling from a written codebook, and human annotators check the codebook first.
 
 
 > How do literal, mixed and ironic evaluations intersect with gender stereotypes and accounts of harassment, and do reviews that describe toxic communities recommend games less?
@@ -43,7 +43,7 @@ Steam reviews are a public record of how multiplayer games feel to play: players
 
 ## Data and methods | Data & methods
 
-We use 7,365 public Steam reviews of three games, about 80% of them not in English. Gemini labels each review from a written codebook. The toxic ones get a second check with one added rule, that cheating alone is not toxic, and two humans labeled a 90-review pilot to test the codebook.
+We use 7,365 public Steam reviews of three games, about 80% of them not in English. Gemini labels each review from a written codebook. The toxic ones get a second check with one added rule, that cheating alone is not toxic, and humans labeled a 90-review pilot to test the codebook.
 
 :::demo langs
 
@@ -55,7 +55,7 @@ We use 7,365 public Steam reviews of three games, about 80% of them not in Engli
 3. **First pass: labeling.** `gemini-3.5-flash-lite` through Vertex AI at temperature 0. The project codebook is the system prompt, and each review goes in its own request with its game and its Recommended / Not recommended flag. The answer is structured JSON: `harm_mention`, `irony` and `gender_age`, each with a short English reason. The run uses 8 parallel requests, retries on temporary Google errors, and saves every finished label right away, so a re-run skips what is already done.
 4. **Second pass: the cheating rule.** The 3,499 reviews labeled toxic in the first pass go back to Gemini with the full codebook plus one added rule, that a cheating complaint alone is not toxicity. Reviews first labeled no are not re-asked, since a narrower rule can only turn a yes into a no. The first-pass labels are kept unchanged and the second pass is saved in separate files.
 5. **Third pass: the toxic words.** On the 1,669 reviews still toxic, Gemini quotes up to 3 exact words or phrases that make the review toxic, and gives each a type (insult, identity attack, threat, swearing, sexual harassment, griefing or trolling, toxic community, other), the identity group if it is an identity attack, and who it is aimed at. The types follow common schemes: the Perspective API attributes, Risch and Krestel (2020), and the Fair Play Alliance and ADL framework for online games (2020). A quote counts only if it appears word for word in the review: 96.2% did, and the rest are left out. 1,620 reviews got at least one quote; 49 got none (7 requests failed and the others returned no quote). This pass is saved in separate files too.
-6. **Human pilot.** 90 reviews (30 per game), labeled blind by two annotators, with about 10% positive cases. Only 1 of the 90 is not in English. We measured Cohen's kappa between the two annotators to see whether the codebook can be applied the same way by different people.
+6. **Human pilot.** 90 reviews (30 per game), labeled blind by three annotators: two labeled together and agreed on one set of labels, and a third labeled on their own, with about 10% positive cases. Only 1 of the 90 is not in English. We measured Cohen's kappa between those two sets of labels to see whether the codebook can be applied the same way by different people.
 7. **Trial and next check.** A 10-review trial gave Gemini only reviews where a human had marked toxicity or irony as yes, then compared its labels with the human ones. The next check is a stratified sample of non-English reviews, labeled by a human who reads the language, to test Gemini outside English.
 8. **Ethics.** User IDs are left out and only short public review text is shown as examples. Identity claims in reviews are unverified. A yes label means the text says it, not that the reviewer did it or that the event happened.
 
@@ -93,7 +93,7 @@ Table: Table 1. Gemini's labels by game. "Yes" counts only yes answers, not unce
 |---|---:|---:|---:|
 | Human vs human, toxicity | 89 | 97.8% | 0.845 |
 | Human vs human, irony | 83 | 98.8% | 0.903 |
-Table: Table 2. Agreement between the two human annotators on the pilot reviews both labeled.
+Table: Table 2. Agreement between the two sets of human labels on the pilot reviews both sets labeled.
 :::
 
 ## Interpretation and conclusions | Interpretation

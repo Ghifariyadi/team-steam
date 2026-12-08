@@ -702,22 +702,22 @@ function initStats(root) {
         '<div class="dg" role="img" aria-label="' + r[0] + ': ' + r[3] + ' of ' + r[2] + ' reviews agree, kappa ' + r[5].toFixed(3) + '">' + d + '</div></div>';
     }
     var CAP = {
-      acc: 'Both annotators gave the same label on 87 of 89 toxicity reviews and on 82 of 83 irony reviews. Red dots are the reviews where they disagreed.',
+      acc: 'The two sets of human labels gave the same label on 87 of 89 toxicity reviews and on 82 of 83 irony reviews. Red dots are the reviews where they disagreed.',
       s1: 'These are the same dots as the Accuracy tab: the raw agreement.',
       s2: 'But most reviews are a plain \u201cno\u201d for both, so most of that agreement would happen by luck anyway (grey).',
       s3: 'Kappa only counts what luck cannot explain (the coloured dots): 0.845 for toxicity and 0.903 for irony.'
     };
-    var kappaTile = '<div class="st k" data-tab="acc" data-s="1"><p class="ey">Do the two human annotators agree?</p>' +
+    var kappaTile = '<div class="st k" data-tab="acc" data-s="1"><p class="ey">Do the two sets of human labels agree?</p>' +
       '<div class="ktabs" role="tablist"><button type="button" role="tab" class="kt-b on" data-t="acc" aria-selected="true">Accuracy</button><button type="button" role="tab" class="kt-b" data-t="kappa" aria-selected="false">Kappa</button></div>' +
       AGREE.map(kx).join('') +
       '<div class="kl"><span class="l1">agreed beyond luck</span><span class="l2">agreed, luck would give this</span><span class="l3">disagreed</span></div>' +
       '<p class="kn" aria-live="polite"></p>' +
-      '<p class="kf">Dots show proportions, not single reviews. Luck is the agreement you would expect if both annotators used their own yes/no rates at random.</p></div>';
+      '<p class="kf">Dots show proportions, not single reviews. Luck is the agreement you would expect if both sets used their own yes/no rates at random.</p></div>';
     var PANELS = [
       ['Language mix', '<div class="st wide"><p class="ey">Reviews per language</p><div class="big"><b>80%</b><span>of the reviews are not in English</span></div>' + bars + '</div>',
         'Each bar is the number of reviews in one language, English in yellow. Most reviews are in other languages, so the codebook has to hold up outside English too.'],
       ['Human agreement', kappaTile,
-        'Two annotators labeled the same 90 pilot reviews without seeing each other\u2019s labels. Accuracy is how often they matched. Kappa is the same check with the matches you would get by luck taken out.']
+        'Two annotators labeled the 90 pilot reviews together, and a third labeled them on their own without seeing those labels. Accuracy is how often the two sets matched. Kappa is the same check with the matches you would get by luck taken out.']
     ];
     host.innerHTML =
       '<div class="big-h"><p class="big-e">3 \u00b7 The data and the checks</p><p class="big-t">What is in the data, and do the humans agree?</p><p class="big-s">Pick a tab.</p></div>' +
@@ -827,9 +827,9 @@ function initPipeline(root) {
     var STEPS = [
       ['Define the codebook', 'Built from the research on dark participation and irony, as written yes / no rules.',
         '<div class="v v1"><p><code>harm_mention</code><span>yes \u00b7 no \u00b7 uncertain</span></p><p><code>irony</code><span>yes \u00b7 no \u00b7 uncertain</span></p><p><code>reason</code><span>one short sentence</span></p></div>'],
-      ['Label a sample', '90 reviews, 30 per game, labeled blind by two annotators. Checking the labels refines the codebook.',
+      ['Label a sample', '90 reviews, 30 per game, labeled blind by three annotators (two together, one alone). Checking the labels refines the codebook.',
         '<div class="v v2"><div class="wfp">' + dots + '</div><div class="games"><span class="g1">CS2 30</span><span class="g2">PUBG 30</span><span class="g3">GTA V 30</span></div><span class="refine">\u21bb refine codebook</span></div>'],
-      ['Calculate Cohen\u2019s kappa', 'How well the two annotators agree, once agreement by luck is taken out.',
+      ['Calculate Cohen\u2019s kappa', 'How well the two sets of human labels agree, once agreement by luck is taken out.',
         '<div class="v v3"><div class="kk"><span>Toxicity</span><b class="cu" data-to="0.845" data-dec="3">0.000</b><em style="--w:84.5%"></em></div><div class="kk"><span>Irony</span><b class="cu" data-to="0.903" data-dec="3">0.000</b><em style="--w:90.3%"></em></div></div>'],
       ['Scale to all reviews', 'Gemini labels every review. Toxic ones are checked again with one extra rule: cheating alone does not count.',
         '<div class="v v4"><b class="cu" data-to="7365" data-dec="0">0</b><small>reviews labeled</small><em></em></div>']
@@ -943,7 +943,7 @@ function initDemos(root) {
       '</div>' +
       '<div class="d-ctl"><button class="d-btn d-toggle" type="button">Pause</button><button class="d-btn d-replay" type="button">Replay</button>' +
       '<div class="d-dots" role="group" aria-label="Example reviews"></div></div>' +
-      '<p class="d-cap">Two real reviews from the 10-review trial. Labels and reasons are Gemini’s actual output (gemini-3.5-flash-lite, temperature 0); “Human” is annotator 1. These trial reviews were chosen because a human marked toxicity or irony as yes, so they are not a random sample.</p>' +
+      '<p class="d-cap">Two real reviews from the 10-review trial. Labels and reasons are Gemini’s actual output (gemini-3.5-flash-lite, temperature 0); “Human” is the label set from the two annotators who labeled together. These trial reviews were chosen because a human marked toxicity or irony as yes, so they are not a random sample.</p>' +
       '<div class="sr" aria-live="polite"></div></div></div>';
 
     var q = function (s) { return host.querySelector(s); };
