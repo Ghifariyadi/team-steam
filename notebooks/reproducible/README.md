@@ -2,7 +2,7 @@
 
 This folder lets anyone run our analysis again without touching our own notebooks or our data. The notebooks here are copies of the ones in `notebooks/`, in the same order we used them, with a few changes so that **Run All** works.
 
-Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub).
+Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub). It also holds `mode.json`, the small file where 02 remembers your choice.
 
 ## Quick start
 
@@ -22,16 +22,21 @@ Pick the `.venv` environment as the notebook kernel (VS Code: top right of the n
 
 By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
 
-## Settings
+## The switch: saved results or run Gemini again
 
-All switches are in `settings.py`. You never need to edit a notebook.
+The choice is made **once, in the first code cell of `02_scale_up.ipynb`**. Change it there, run 02, and notebooks 03, 04 and 05 follow your choice. (02 saves it in `export_reproducible/mode.json`; each notebook prints which mode it is in. If you have not chosen yet, the default is to use our saved results.)
 
-| Setting | Default | What it does |
+| Setting (first cell of 02) | Default | What it does |
 |---|---|---|
-| `RERUN_GEMINI` | `False` | `False` = reuse our saved Gemini results. `True` = call Gemini again (needs a key, costs money) |
+| `RERUN_GEMINI` | `False` | `False` = use our saved Gemini results. `True` = call Gemini again (needs a key, costs money) |
 | `LABEL_LIMIT` | `None` | Only with `RERUN_GEMINI = True`. How many reviews 02 labels. Try `50` first |
 | `DATA_SOURCE` | `"current"` | `"current"` = our data, `"kaggle"` = download the Kaggle file again, `"own"` = your own csv |
 | `OWN_CSV` | `my_reviews.csv` | Your csv, only used when `DATA_SOURCE = "own"` |
+
+The things you rarely change are in `settings.py`:
+
+| Setting | Default | What it does |
+|---|---|---|
 | `GAMES` | our 3 games | Which games to keep. `None` keeps every game in the file |
 | `HUMAN_LABELS_1`, `HUMAN_LABELS_2` | our two files | The human labels for the kappa test |
 | `GEMINI_MODEL`, `TEMPERATURE` | `gemini-3.5-flash-lite`, `0` | Model settings |
@@ -39,10 +44,10 @@ All switches are in `settings.py`. You never need to edit a notebook.
 ## Using your own data
 
 1. Make a csv with the columns `game`, `review` and `recommendation` (`Recommended` or `Not recommended`). A `language` column is optional.
-2. In `settings.py` set `DATA_SOURCE = "own"`, `OWN_CSV = "path/to/your.csv"`, `GAMES = None` (or your game names) and `RERUN_GEMINI = True`.
+2. In the first cell of `02_scale_up.ipynb` set `DATA_SOURCE = "own"`, `OWN_CSV = "path/to/your.csv"` and `RERUN_GEMINI = True`. In `settings.py` set `GAMES = None` (or your game names).
    `RERUN_GEMINI` has to be `True` because we have no saved labels for your data.
 3. Copy `.env.example` to `.env` in the repo root and add `GEMINI_API_KEY`.
-4. Run 02 to 05 in order. Start with `LABEL_LIMIT = 50` to check that everything works. A full run of our 7,365 reviews took about 46 minutes.
+4. Run 02 to 05 in order (run 02 first, so the others know your choice). Start with `LABEL_LIMIT = 50` to check that everything works. A full run of our 7,365 reviews took about 46 minutes.
 
 Things to know:
 - The row number of your file becomes the review id.
@@ -67,7 +72,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 
 ## What is different from `notebooks/`
 
-- Same cells in the same order. Paths and model settings come from `settings.py`.
+- Same cells in the same order. The saved-results / run-Gemini switch is in the first cell of 02. Paths and model settings come from `settings.py`.
 - Gemini cells only run when `RERUN_GEMINI = True`. Otherwise the saved results are loaded.
 - `02`: the bare `pip install` cells are gone (`uv sync --frozen` does it). Kaggle is only used when `DATA_SOURCE = "kaggle"`; that one needs `uv pip install "kagglehub[pandas-datasets]"`.
 - `03`: new last section that rebuilds the master table. The original notebooks never wrote it.
@@ -76,5 +81,6 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 
 ## What we tested
 
-- Default mode (`RERUN_GEMINI = False`), all five notebooks from top to bottom. Our files in `data/` stayed unchanged and the master table matches.
+- Default mode (`RERUN_GEMINI = False`), all five notebooks from top to bottom, each in its own fresh Python process (like one kernel each). Our files in `data/` stayed unchanged and the master table matches.
+- Choosing `RERUN_GEMINI = True` in 02, then running 01, 03 and 04 in fresh processes: they all followed the choice. Choosing `False` again in 02 switched them all back. `DATA_SOURCE = "own"` without `RERUN_GEMINI = True` is refused with a clear message.
 - `RERUN_GEMINI = True` for 01 to 04 with a stand-in for Gemini, only to check that the code runs and writes to `export_reproducible/`. The real Gemini call, the Kaggle download and the Sensemaker re-run in 05 were not run again.
