@@ -5,7 +5,7 @@ Final project for COMPSS 211A (UC Berkeley). Website: **https://ghifariyadi.gith
 ## Project overview
 
 - **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less? We study 7,365 reviews of Counter-Strike 2, PUBG and GTA V, labeled by Gemini from a written codebook.
-- **Team members:** Richard, Josh, Ghif
+- **Team members:** Richard Zhang, Josh Nelson, Muhammad Ghifariyadi
 - **Unit of analysis:** One Steam game review
 - **Data source:** KieranPoc's Kaggle Steam reviews dataset (`weighted_score_above_08.csv`), loaded with `kagglehub`. We keep three games: 7,365 reviews (7,363 have text and get a label). About 80% are not in English.
 - **Main result:** Gemini flags toxicity in **22.7%** of the reviews (after a rule that cheating complaints alone are not toxic) and irony in **25.0%**. Our first pass, without that rule, gave 47.5% for toxicity, and most of those were complaints about cheaters. Counter-Strike 2 has the most irony (32.9%).

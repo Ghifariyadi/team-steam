@@ -22,7 +22,7 @@ HOW TO EDIT THIS FILE (the website reads it automatically)
 
 # Irony and toxicity in Steam reviews
 
-Richard, Josh, Ghif
+Richard Zhang, Josh Nelson, Muhammad Ghifariyadi
 
 We label 7,365 Steam reviews of Counter-Strike 2, PUBG and GTA V for toxicity mentions, irony, and references to gender or age. Gemini does the labeling from a written codebook, and two human annotators check the codebook first.
 
