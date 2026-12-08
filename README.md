@@ -4,29 +4,32 @@ Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, M
 
 ## For graders: where to find what
 
-On the website (use the menu on the left of the page):
+*This section is only to help with grading and will be removed afterwards. After that, this repository stays up as a portfolio project for job seeking.*
+
+On the [website](https://ghifariyadi.github.io/team-steam/) (each link opens that section):
 
 | Required | Where |
 |---|---|
-| Research question and motivation | Overview |
-| Data source, unit, access | Data |
-| Methods, parameters, validation | Method & codebook, Agreement, Refined version |
-| Findings | Findings, Topic modeling |
-| Interpretation, limitations, what we cannot claim | Interpretation & limitations |
-| Reproducibility, repository, references | Reproducibility & references |
+| Research question and motivation | [Overview](https://ghifariyadi.github.io/team-steam/#overview) |
+| Data source, unit, access | [Data](https://ghifariyadi.github.io/team-steam/#data-method) |
+| Methods, parameters, validation | [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck) |
+| Findings | [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics) |
+| Interpretation, limitations, what we cannot claim | [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation) |
+| Reproducibility, repository, references | [Reproducibility & references](https://ghifariyadi.github.io/team-steam/#repro) |
 
 In this repository:
 
 | Required | Where |
 |---|---|
-| Run order and setup | [Run the code](#run-the-code) below, then `notebooks/reproducible/` (`01` to `05`) |
-| Notebooks and scripts | `notebooks/reproducible/` (what you run), `scripts/` (labeling code), `prompts/` (codebook and rules) |
-| Pinned environment | `pyproject.toml`, `uv.lock`, `.python-version`, `.env.example` |
-| Data and outputs | `data/` (our saved results, never overwritten by the notebooks) |
+| Run order and setup | [Run the code](#run-the-code) below, then [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`) |
+| Notebooks and scripts | [`notebooks/reproducible/`](notebooks/reproducible/) (what you run), [`scripts/`](scripts/) (labeling code), [`prompts/`](prompts/) (codebook and rules) |
+| Pinned environment | [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example) |
+| Data and outputs | [`data/`](data/) (our saved results, never overwritten by the notebooks) |
 
 ## The project
 
 - **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less?
+- **Why we ask:** Gaming talk is rough, and that is part of gaming. We want a gaming environment that keeps that culture but still has moderation, because some things cross an ethical line, like discrimination and threats. We care about this because we want to make that kind of impact.
 - **Data:** 7,365 reviews of Counter-Strike 2 (3,017), PUBG: BATTLEGROUNDS (2,404) and Grand Theft Auto V (1,944), from KieranPoc's Kaggle Steam reviews dataset (`weighted_score_above_08.csv`, already filtered to a weighted score above 0.8, so a subset). About 80% are not in English. 7,363 have text and get a label. One review is the unit of analysis.
 - **Method:** Gemini (`gemini-3.5-flash-lite`, temperature 0) labels every review from a written codebook. A second pass re-asks about the toxic ones with a rule that cheating complaints alone are not toxic. Gemini then quotes the toxic words, and Google's Sensemaker finds topics.
 - **Human check:** 90 reviews were labeled blind by humans: two annotators together (one set of labels) and a third on their own. Cohen's kappa between the two sets: 0.845 for toxicity, 0.903 for irony.
