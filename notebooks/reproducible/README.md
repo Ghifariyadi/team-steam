@@ -42,7 +42,7 @@ To call Gemini again (see the switch below) you also need `python-dotenv`, which
 uv pip install python-dotenv
 ```
 
-**How long it takes.** Saved results (default): a few minutes for all five. Calling Gemini again: about 1 hour in our run (`02` 42 min for 7,365 reviews, `03` 14 min for 3,520, `04` 4 min for 1,662, `01` seconds). We did not time a full Sensemaker re-run in `05`. Times depend on Gemini's rate limits.
+**How long it takes.** Saved results (default): a few minutes for all five. Calling Gemini again: about 1 hour in our run (`02` 42 min for 7,365 reviews, `03` 14 min for 3,520, `04` 4 min for 1,662, `01` seconds). A full Sensemaker re-run in `05` did not finish in our test because of API quota (see below). Times depend on Gemini's rate limits.
 
 By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
 
@@ -97,7 +97,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 ## Know before you re-run Gemini
 
 - Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
-- 05 downloads Sensemaker (needs internet and git) into `export_reproducible/sensemaker_tools` and makes its own virtual environment there. On our AI Studio key (tier 1), `gemini-3.5-flash-lite` allowed 15 requests per minute and a limited number per day. Sensemaker went over the per-minute limit (429 errors, it retries by itself) and then reached the daily limit, which resets at midnight Pacific time. Check your own limits at https://aistudio.google.com/rate-limit before a long run. `02` to `04` ran through Vertex AI in our run, which has its own quota.
+- **05 is the hard one to re-run.** Sensemaker is Google's own tool (downloaded into `export_reproducible/sensemaker_tools`, with its own virtual environment; needs internet and git). It can only call Gemini with an API key, not through Vertex AI, so it uses the AI Studio quota. On our key (tier 1), `gemini-3.5-flash-lite` allowed 15 requests per minute and a limited number per day. Our re-run got through the setup and the topic step, then hit 429 (quota) and 503 (busy) errors and paused until the daily limit reset; trying `gemini-3.5-flash` gave 402 (no prepaid credit). **We did not get a full re-run to finish.** That is why `05` shows our saved Sensemaker output by default. You can still try with `RERUN_GEMINI = True`; check your limits at https://aistudio.google.com/rate-limit first. `02` to `04` ran through Vertex AI in our run, which has its own quota.
 - Calling Gemini needs `uv pip install python-dotenv` once (it is not in `uv.lock`) and `GEMINI_API_KEY` in `.env` in the repo root. Without the package, 02 stops with `No module named 'dotenv'`.
 - Never commit `.env`.
 
@@ -114,4 +114,4 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 
 - Default mode (`RERUN_GEMINI = False`), all five notebooks from top to bottom, each in its own fresh Python process (like one kernel each). Our files in `data/` stayed unchanged and the master table matches.
 - Choosing `RERUN_GEMINI = True` in 02, then running 01, 03 and 04 in fresh processes: they all followed the choice. Choosing `False` again in 02 switched them all back. `DATA_SOURCE = "own"` without `RERUN_GEMINI = True` is refused with a clear message.
-- `RERUN_GEMINI = True` for 01 to 04 with a stand-in for Gemini, only to check that the code runs and writes to `export_reproducible/`. The real Gemini call, the Kaggle download and the Sensemaker re-run in 05 were not run again.
+- A real re-run with `RERUN_GEMINI = True` (Vertex AI, on a Mac, in VS Code): `02`, `03` and `04` ran to the end with real Gemini calls and gave numbers close to ours (toxicity 47.8% before and 22.6% after the cheating rule, against 47.5% and 22.7% on the website; 1,662 toxic reviews, against 1,669). A few reviews failed (1 in `02`, 8 in `04`) and were left out. The `05` re-run with Sensemaker did not finish because of API quota. The Kaggle download (`DATA_SOURCE = "kaggle"`) was not tested.
