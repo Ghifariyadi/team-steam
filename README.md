@@ -2,6 +2,28 @@
 
 Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, Muhammad Ghifariyadi. Website: **https://ghifariyadi.github.io/team-steam/**
 
+## For graders: where to find what
+
+On the website (use the menu on the left of the page):
+
+| Required | Where |
+|---|---|
+| Research question and motivation | Overview |
+| Data source, unit, access | Data |
+| Methods, parameters, validation | Method & codebook, Agreement, Refined version |
+| Findings | Findings, Topic modeling |
+| Interpretation, limitations, what we cannot claim | Interpretation & limitations |
+| Reproducibility, repository, references | Reproducibility & references |
+
+In this repository:
+
+| Required | Where |
+|---|---|
+| Run order and setup | [Run the code](#run-the-code) below, then `notebooks/reproducible/` (`01` to `05`) |
+| Notebooks and scripts | `notebooks/reproducible/` (what you run), `scripts/` (labeling code), `prompts/` (codebook and rules) |
+| Pinned environment | `pyproject.toml`, `uv.lock`, `.python-version`, `.env.example` |
+| Data and outputs | `data/` (our saved results, never overwritten by the notebooks) |
+
 ## The project
 
 - **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less?
