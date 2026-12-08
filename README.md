@@ -22,7 +22,7 @@ Where each requirement is. Each item links to its source.
 - A clear README with setup instructions and the actual run order: [Run the code](#run-the-code) below and [`notebooks/reproducible/README.md`](notebooks/reproducible/README.md)
 - Organized notebooks and scripts with distinct, understandable roles: [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`), [`scripts/`](scripts/), [`prompts/`](prompts/)
 - The pinned environment files and safe data-access or reconstruction instructions: [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example), and [Run the code](#run-the-code) for downloading the Kaggle data again
-- Code and outputs that agree with the website: kappa in `01`, the 47.5% in `02`, the 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
+- Code and outputs that agree with the website: kappa in `01`, the 47.5% and 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
 - No credentials, restricted data, or accidental large files: [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`data/`](data/)
 
 ## The project
