@@ -15,7 +15,8 @@ On the [website](https://ghifariyadi.github.io/team-steam/) (each link opens tha
 | Methods, parameters, validation | [Method & codebook](https://ghifariyadi.github.io/team-steam/#method), [Agreement](https://ghifariyadi.github.io/team-steam/#scale-up), [Refined version](https://ghifariyadi.github.io/team-steam/#recheck) |
 | Findings | [Findings](https://ghifariyadi.github.io/team-steam/#findings), [Topic modeling](https://ghifariyadi.github.io/team-steam/#topics) |
 | Interpretation, limitations, what we cannot claim | [Interpretation & limitations](https://ghifariyadi.github.io/team-steam/#interpretation) |
-| Reproducibility, repository, references | [Reproducibility & references](https://ghifariyadi.github.io/team-steam/#repro) |
+| Reproducibility, repository | [Reproducibility](https://ghifariyadi.github.io/team-steam/#repro) |
+| References | [Method & codebook](https://ghifariyadi.github.io/team-steam/#method) (literature behind the codebook), [Data](https://ghifariyadi.github.io/team-steam/#data-method) (Kaggle dataset) |
 
 In this repository:
 
