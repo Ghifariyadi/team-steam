@@ -2,8 +2,8 @@
 Settings for the reproducible notebooks.
 
 The ONE switch (use our saved results, or call Gemini again) is in the first cell of
-02_scale_up.ipynb. 02 saves the choice in export_reproducible/mode.json, and 01, 03, 04
-and 05 read it from there. If nobody has chosen yet, the default is: use our saved
+02_scale_up.ipynb. 02 saves the choice in export_reproducible/mode.json, and 01, 03 and 04
+read it from there. 05 has its own switch for Sensemaker (RERUN_SENSEMAKER) and does not follow it. If nobody has chosen yet, the default is: use our saved
 results, no API key, nothing in ../../data is changed.
 
 This file only holds the things you rarely change (games, human label files, model).

@@ -48,7 +48,7 @@ By default the notebooks **do not call Gemini**. They read our saved results fro
 
 ## The switch: saved results or run Gemini again
 
-The choice is made **once, in the first code cell of `02_scale_up.ipynb`**. Change it there, run 02, and notebooks 03, 04 and 05 follow your choice. (02 saves it in `export_reproducible/mode.json`; each notebook prints which mode it is in. If you have not chosen yet, the default is to use our saved results.)
+The choice is made **once, in the first code cell of `02_scale_up.ipynb`**. Change it there, run 02, and notebooks 01, 03 and 04 follow your choice. `05` does not: Sensemaker has its own switch inside `05` (`RERUN_SENSEMAKER`, off by default). (02 saves it in `export_reproducible/mode.json`; each notebook prints which mode it is in. If you have not chosen yet, the default is to use our saved results.)
 
 | Setting (first cell of 02) | Default | What it does |
 |---|---|---|
@@ -71,7 +71,7 @@ The things you rarely change are in `settings.py`:
 2. In the first cell of `02_scale_up.ipynb` set `DATA_SOURCE = "own"`, `OWN_CSV = "path/to/your.csv"` and `RERUN_GEMINI = True`. In `settings.py` set `GAMES = None` (or your game names).
    `RERUN_GEMINI` has to be `True` because we have no saved labels for your data.
 3. Copy `.env.example` to `.env` in the repo root and add `GEMINI_API_KEY`.
-4. Run 02 to 05 in order (run 02 first, so the others know your choice). Start with `LABEL_LIMIT = 50` to check that everything works. A full run of our 7,365 reviews took about 46 minutes.
+4. Run 02 to 05 in order (run 02 first, so 03 and 04 know your choice). Start with `LABEL_LIMIT = 50` to check that everything works. A full run of our 7,365 reviews took about 46 minutes.
 
 Things to know:
 - The row number of your file becomes the review id.
