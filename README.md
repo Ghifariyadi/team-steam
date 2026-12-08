@@ -36,10 +36,7 @@ The Sensemaker notebook needs `GEMINI_API_KEY` in `.env`. It clones Sensemaker i
 .
 ├── README.md        this file
 ├── index.html       the project website (GitHub Pages): the summary page, text and numbers are written in the file
-├── details.html     full details and backup page (every number, rule and caveat)
-├── alt.html         the earlier version of the site (the previous index.html)
-├── alt-content.html the content.md-driven alternative site; it reads content.md and renders it
-├── content.md       the text of alt.html; editing it does not change index.html
+├── archive/         older pages kept for reference, not the main site: details.html, alt.html, alt-content.html, content.md
 ├── notebooks/       analysis, in run order (below)
 │   └── reproducible/   copies of the notebooks that anyone can Run All without touching our files (see its README)
 ├── scripts/         labeling code the notebooks call
@@ -59,7 +56,7 @@ The Sensemaker notebook needs `GEMINI_API_KEY` in `.env`. It clones Sensemaker i
 4. `notebooks/toxic_evidence.ipynb` asks Gemini, for each of the 1,669 reviews that are still toxic, for up to 3 exact words or phrases, a type and a target (`prompts/toxic_evidence.txt`). Output: `data/toxic_evidence/` (one row per quote, plus a 30-row spot-check file for a human to fill in).
 5. `notebooks/sensemaker_topics.ipynb` runs Google's Sensemaker on the toxic reviews to find topics (it reads `data/gemini_harm_recheck_*.csv` and keeps `harm_mention_v2 == "yes"`). Set `SAMPLE = 100` for a test (the run shown on the website) or `None` for all 1,669. Output: `data/sensemaker_topics/out_<N>/`. The free Gemini quota hit rate limits many times in the 100-review run, so a paid key is safer for the full run.
 6. To run all of this again without touching our notebooks or `data/`, use `notebooks/reproducible/`. By default it reuses our saved Gemini results (no API key), and it writes new files only to `notebooks/reproducible/export_reproducible/`. Its README explains how to switch to other data.
-7. The website numbers come from `data/gemini_labels_final_*.csv`, `data/toxic_evidence/` and `data/sensemaker_topics/out_100/`, and are written into `index.html`, `details.html` and `content.md`.
+7. The website numbers come from `data/gemini_labels_final_*.csv`, `data/toxic_evidence/` and `data/sensemaker_topics/out_100/`, and are written into `index.html` (and the older pages in `archive/`).
 
 Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retries, cache). `scripts/harm_recheck.py` runs the toxicity re-check. `scripts/toxic_evidence.py` runs the toxic-words pass.
 
@@ -96,7 +93,7 @@ Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retri
 
 ## Final project website
 
-The site is `index.html` (the four-tab presentation) and `details.html` (the full details); `alt.html` is the earlier version of the site. The header of `index.html` has no button for `details.html` any more, so open it at `https://ghifariyadi.github.io/team-steam/details.html`. Their text and numbers are written directly in the files, so to change them edit the HTML and push to `main`. If a number changes, update it in both files. The content-driven version, `alt-content.html`, reads `content.md` and renders it, so editing `content.md` only changes that page. GitHub Pages updates in 1 to 2 minutes. The site is public, so do not put restricted data or credentials in any of these files.
+The site is `index.html` (the four-tab presentation) in the repository root. Older pages are in `archive/`: `details.html` (the full details), `alt.html` (the earlier version of the site) and `alt-content.html`, which reads `content.md` and renders it. The header of `index.html` has no button for `details.html` any more; open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`. Their text and numbers are written directly in the files, so to change them edit the HTML and push to `main`. If a number changes, update it in `index.html`, and in `archive/details.html` if you still use it. Editing `content.md` only changes the `alt-content.html` page. GitHub Pages updates in 1 to 2 minutes. The site is public, so do not put restricted data or credentials in any of these files.
 
 ## Before submitting
 
