@@ -20,6 +20,12 @@ Pick the `.venv` environment as the notebook kernel (VS Code: top right of the n
 | `04_toxic_evidence.ipynb` | Finds the exact toxic phrases, their type and who they are aimed at |
 | `05_sensemaker_topics.ipynb` | Groups the toxic reviews into topics with Google's Sensemaker |
 
+To call Gemini again (see the switch below) you also need `python-dotenv`, which is not in `uv.lock`:
+
+```bash
+uv pip install python-dotenv
+```
+
 By default the notebooks **do not call Gemini**. They read our saved results from `data/` and rebuild the same tables, so you need no API key and it takes a few minutes. The numbers should match the website.
 
 ## The switch: saved results or run Gemini again
@@ -68,6 +74,7 @@ Notebook 03 also checks that the rebuilt master table is the same as our saved o
 
 - Gemini at temperature 0 is close to repeatable, but not guaranteed to give the exact same label every time. Small differences are normal.
 - 05 downloads Sensemaker (needs internet and git) into `export_reproducible/sensemaker_tools` and makes its own virtual environment there. Free Gemini quota hit rate limits a lot for us, so a paid key is safer.
+- Calling Gemini needs `uv pip install python-dotenv` once (it is not in `uv.lock`) and `GEMINI_API_KEY` in `.env` in the repo root. Without the package, 02 stops with `No module named 'dotenv'`.
 - Never commit `.env`.
 
 ## What is different from `notebooks/`
