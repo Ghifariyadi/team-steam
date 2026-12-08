@@ -31,7 +31,7 @@ uv pip install python-dotenv                  # only to call Gemini again; then 
 uv pip install "kagglehub[pandas-datasets]"   # only to download the Kaggle data again
 ```
 
-Never commit `.env`. Re-running Sensemaker (`05`) also needs internet and git: it clones Sensemaker and sets up its own environment.
+Never commit `.env`. Re-running Sensemaker (`05`) is optional and separate from the switch in `02`: it has its own switch, `RERUN_SENSEMAKER` (off by default, so `05` shows our saved output). It also needs internet and git: it clones Sensemaker and sets up its own environment. If it fails on quota, set the switch back to `False`.
 
 **How long it takes:**
 - **Saved results (default):** a few minutes for all five notebooks, because it only reads our files.
