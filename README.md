@@ -11,6 +11,18 @@ Final project for COMPSS 211A (UC Berkeley). Website: **https://ghifariyadi.gith
 - **Main result:** Gemini flags toxicity in **22.7%** of the reviews (after a rule that cheating complaints alone are not toxic) and irony in **25.0%**. Our first pass, without that rule, gave 47.5% for toxicity, and most of those were complaints about cheaters. Counter-Strike 2 has the most irony (32.9%). Among the 1,669 toxic reviews, personal insults are the most common type (48.5%) and identity attacks the second (25.9%). A Sensemaker run on 100 of them found four main topics, led by xenophobic and nationality-based discrimination (34%).
 - **Important limitation:** These are Gemini's labels. Three people did the human labeling on a 90-review pilot: two annotators labeled together and agreed on one set of labels, and a third annotator labeled the same reviews on their own. Cohen's kappa compares those two sets (0.845 for toxicity, 0.903 for irony). We have not checked the full-run labels against humans, and not at all on non-English reviews. The cheating rule was written after we saw the first-pass results. The toxic words, types and topics are Gemini's own and no human has checked them yet, and the topics come from only 100 of the 1,669 toxic reviews.
 
+## What each notebook is for
+
+Each notebook answers one question. They run in order because each one uses the result of the one before (the first one stands alone). The first name is our original notebook in `notebooks/`. The second is its copy in `notebooks/reproducible/`, which anyone can Run All **without an API key** (it reuses our saved results, see [its README](notebooks/reproducible/README.md)).
+
+| Notebook | The question it answers | What you should see | On the website? |
+|---|---|---|---|
+| `kappa_test` / `01_kappa_test` | Can we trust the human labels? Do the two sets of human labels agree? | Cohen's kappa: toxicity 0.845, irony 0.903 | Yes, the agreement slide |
+| `scale_up` / `02_scale_up` | What does Gemini label for every review (first pass), and does it match the humans on a 10-review trial? | 7,363 reviews labeled, 47.5% flagged toxic | Yes, the 47.5% |
+| `harm_recheck` / `03_harm_recheck` | Is 47.5% too high? A review that only complains about cheating should not count as toxic. We ask Gemini again about the flagged ones with that one extra rule | 47.5% drops to 22.7% (1,669 reviews) | Yes, the main result |
+| `toxic_evidence` / `04_toxic_evidence` | Why is each toxic review toxic? Gemini points at the exact words, their type (insult, identity attack, threat, ...) and who they are aimed at | 94% of toxic reviews have a quote that really is in the review. Insult at a person is the most common type (49%) | No. It checks and describes the labels |
+| `sensemaker_topics` / `05_sensemaker_topics` | What kinds of toxicity show up? Google's Sensemaker groups the toxic reviews into topics | 4 main topics plus "Other" (34 / 26 / 24 / 13 / 3 on 100 reviews) | Yes, the topics slide |
+
 ## Start here
 
 Needs [`uv`](https://docs.astral.sh/uv/) and Python 3.13.
