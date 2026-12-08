@@ -1,94 +1,13 @@
 # Irony and toxicity in Steam reviews
 
-Final project for COMPSS 211A (UC Berkeley). Website: **https://ghifariyadi.github.io/team-steam/**
+Final project for COMPSS 211A (UC Berkeley). Team: Richard Zhang, Josh Nelson, Muhammad Ghifariyadi. Website: **https://ghifariyadi.github.io/team-steam/**
 
-## Project overview
+## The project
 
-- **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less? We study 7,365 reviews of Counter-Strike 2, PUBG and GTA V, labeled by Gemini from a written codebook.
-- **Team members:** Richard Zhang, Josh Nelson, Muhammad Ghifariyadi
-- **Unit of analysis:** One Steam game review
-- **Data source:** KieranPoc's Kaggle Steam reviews dataset (`weighted_score_above_08.csv`), loaded with `kagglehub`. The file is already filtered to reviews with a weighted score above 0.8, so it is a subset, not every review. We keep three games: 7,365 reviews (7,363 have text and get a label). About 80% are not in English.
-- **Main result:** Gemini flags toxicity in **22.7%** of the reviews (after a rule that cheating complaints alone are not toxic) and irony in **25.0%**. Our first pass, without that rule, gave 47.5% for toxicity, and most of those were complaints about cheaters. Counter-Strike 2 has the most irony (32.9%). Among the 1,669 toxic reviews, personal insults are the most common type (48.5%) and identity attacks the second (25.9%). A Sensemaker run on 100 of them found four main topics, led by xenophobic and nationality-based discrimination (34%).
-- **Important limitation:** These are Gemini's labels. Three people did the human labeling on a 90-review pilot: two annotators labeled together and agreed on one set of labels, and a third annotator labeled the same reviews on their own. Cohen's kappa compares those two sets (0.845 for toxicity, 0.903 for irony). We have not checked the full-run labels against humans, and not at all on non-English reviews. The cheating rule was written after we saw the first-pass results. The toxic words, types and topics are Gemini's own and no human has checked them yet, and the topics come from only 100 of the 1,669 toxic reviews.
-
-## What each notebook is for
-
-Each notebook answers one question. They run in order because each one uses the result of the one before (the first one stands alone). The first name is our original notebook in `notebooks/`. The second is its copy in `notebooks/reproducible/`, which anyone can Run All **without an API key** (it reuses our saved results, see [its README](notebooks/reproducible/README.md)).
-
-| Notebook | The question it answers | What you should see | On the website? |
-|---|---|---|---|
-| `kappa_test` / `01_kappa_test` | Can we trust the human labels? Do the two sets of human labels agree? | Cohen's kappa: toxicity 0.845, irony 0.903 | Yes, the agreement slide |
-| `scale_up` / `02_scale_up` | What does Gemini label for every review (first pass), and does it match the humans on a 10-review trial? | 7,363 reviews labeled, 47.5% flagged toxic | Yes, the 47.5% |
-| `harm_recheck` / `03_harm_recheck` | Is 47.5% too high? A review that only complains about cheating should not count as toxic. We ask Gemini again about the flagged ones with that one extra rule | 47.5% drops to 22.7% (1,669 reviews) | Yes, the main result |
-| `toxic_evidence` / `04_toxic_evidence` | Why is each toxic review toxic? Gemini points at the exact words, their type (insult, identity attack, threat, ...) and who they are aimed at | 94% of toxic reviews have a quote that really is in the review. Insult at a person is the most common type (49%) | No. It checks and describes the labels |
-| `sensemaker_topics` / `05_sensemaker_topics` | What kinds of toxicity show up? Google's Sensemaker groups the toxic reviews into topics | 4 main topics plus "Other" (34 / 26 / 24 / 13 / 3 on 100 reviews) | Yes, the topics slide |
-
-## Start here
-
-Needs [`uv`](https://docs.astral.sh/uv/) and Python 3.13.
-
-```bash
-uv sync --frozen
-```
-
-Then select the `.venv` environment as the Python interpreter and notebook kernel in VS Code.
-
-Copy `.env.example` to `.env` and fill in one of the two backends:
-
-- **AI Studio:** `GEMINI_API_KEY=...`
-- **Vertex AI:** see **[docs/vertex-ai-setup.md](docs/vertex-ai-setup.md)** for the step-by-step setup.
-
-Never commit `.env`.
-
-The Sensemaker notebook needs `GEMINI_API_KEY` in `.env`. It clones Sensemaker into `../sensemaker_tools`, outside this repository.
-
-## What goes where
-
-```text
-.
-├── README.md        this file
-├── index.html       the project website (GitHub Pages): the summary page, text and numbers are written in the file
-├── archive/         older pages kept for reference, not the main site: details.html, alt.html, alt-content.html, content.md
-├── notebooks/       analysis, in run order (below)
-│   └── reproducible/   copies of the notebooks that anyone can Run All without touching our files (see its README)
-├── scripts/         labeling code the notebooks call
-├── prompts/         the codebook, the cheating rule, the toxic-words prompt and the Sensemaker context
-├── data/            human labels, Gemini labels, toxic-words evidence, Sensemaker output and caches
-├── others/          Richard's side-track labeling workflow, not part of the website (see its README)
-├── docs/            setup notes (Vertex AI)
-├── pyproject.toml   Python and package requirements
-└── uv.lock          exact versions
-```
-
-## Run order
-
-1. `notebooks/kappa_test.ipynb` measures how well the two sets of human labels agree on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`, one file per set).
-2. `notebooks/scale_up.ipynb` loads the dataset, tests Gemini on 10 reviews, and labels all reviews (first pass). Its last cells add the toxicity re-label summary. Output: `data/gemini_labels_gemini-3.5-flash-lite.csv`. Every finished label is cached in `data/gemini_full_*.jsonl`, so a re-run skips what is saved and costs nothing.
-3. `notebooks/harm_recheck.ipynb` re-asks Gemini about the 3,499 reviews labeled toxic, with the full codebook plus the cheating rule (`prompts/cheating_rule.txt`). Output: `data/gemini_harm_recheck_gemini-3.5-flash-lite.csv` and `.jsonl`. It does not change the first-pass files. Set `SAMPLE = 100` for a quick test, `None` for all. The master table `data/gemini_labels_final_*.csv` (first-pass label, re-check label and final label for all 7,363 reviews) is committed. The original notebooks do not write it; `notebooks/reproducible/03_harm_recheck.ipynb` rebuilds it.
-4. `notebooks/toxic_evidence.ipynb` asks Gemini, for each of the 1,669 reviews that are still toxic, for up to 3 exact words or phrases, a type and a target (`prompts/toxic_evidence.txt`). Output: `data/toxic_evidence/` (one row per quote, plus a 30-row spot-check file for a human to fill in).
-5. `notebooks/sensemaker_topics.ipynb` runs Google's Sensemaker on the toxic reviews to find topics (it reads `data/gemini_harm_recheck_*.csv` and keeps `harm_mention_v2 == "yes"`). Set `SAMPLE = 100` for a test (the run shown on the website) or `None` for all 1,669. Output: `data/sensemaker_topics/out_<N>/`. The free Gemini quota hit rate limits many times in the 100-review run, so a paid key is safer for the full run.
-6. To run all of this again without touching our notebooks or `data/`, use `notebooks/reproducible/`. By default it reuses our saved Gemini results (no API key), and it writes new files only to `notebooks/reproducible/export_reproducible/`. Its README explains how to switch to other data.
-7. The website numbers come from `data/gemini_labels_final_*.csv`, `data/toxic_evidence/` and `data/sensemaker_topics/out_100/`, and are written into `index.html` (and the older pages in `archive/`).
-
-Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retries, cache). `scripts/harm_recheck.py` runs the toxicity re-check. `scripts/toxic_evidence.py` runs the toxic-words pass.
-
-### Prompts
-
-- `prompts/codebook_exact.txt` is the system prompt for the first pass.
-- `prompts/cheating_rule.txt` is added after the full codebook in the second pass. The codebook itself is unchanged.
-- `prompts/toxic_evidence.txt` is the prompt for the toxic-words pass.
-- `prompts/sensemaker_context.md` is the background text given to Sensemaker. Sensemaker has no setting for the number of topics.
-
-## Data and privacy
-
-- **Source and access method:** Kaggle dataset above, collected from the Steam reviews API, loaded with `kagglehub`.
-- **Coverage:** Counter-Strike 2 (3,017), PUBG: BATTLEGROUNDS (2,404; 2,402 have text), Grand Theft Auto V (1,944).
-- **What is committed:** the human pilot labels, Gemini's labels, the toxic-words evidence and the Sensemaker output (review text, labels, short reasons, quotes and topics). User IDs are not included.
-- **What stays out of GitHub:** `.env`, API keys, Google Cloud credentials, anything in `data/raw/` or `data/private/`.
-- **How to rebuild the data:** run `scale_up.ipynb`. It downloads the Kaggle file itself.
-- A yes label means the review text says it, not that the reviewer did it or that the event happened.
-
-## Results and interpretation
+- **Research question:** How do literal, mixed and ironic evaluations intersect with mentions of toxicity (e.g. race discrimination) in Steam reviews, and do reviews that mention toxicity recommend games less?
+- **Data:** 7,365 reviews of Counter-Strike 2 (3,017), PUBG: BATTLEGROUNDS (2,404) and Grand Theft Auto V (1,944), from KieranPoc's Kaggle Steam reviews dataset (`weighted_score_above_08.csv`, already filtered to a weighted score above 0.8, so a subset). About 80% are not in English. 7,363 have text and get a label. One review is the unit of analysis.
+- **Method:** Gemini (`gemini-3.5-flash-lite`, temperature 0) labels every review from a written codebook. A second pass re-asks about the toxic ones with a rule that cheating complaints alone are not toxic. Gemini then quotes the toxic words, and Google's Sensemaker finds topics.
+- **Human check:** 90 reviews were labeled blind by humans: two annotators together (one set of labels) and a third on their own. Cohen's kappa between the two sets: 0.845 for toxicity, 0.903 for irony.
 
 | Game | Labeled reviews | Toxicity, first pass | Toxicity, with cheating rule | Irony |
 |---|---:|---:|---:|---:|
@@ -97,15 +16,40 @@ Scripts: `scripts/steam_labeling.py` runs the labeling (parallel requests, retri
 | PUBG: BATTLEGROUNDS | 2,402 | 50.9% | 20.8% | 19.4% |
 | All three | 7,363 | 47.5% | 22.7% | 25.0% |
 
-- **Evidence:** `notebooks/scale_up.ipynb` and `notebooks/harm_recheck.ipynb`.
-- **Validation:** 90 reviews were labeled blind by humans: two annotators worked together and a third labeled on their own (kappa above). Gemini matched the human label on 9 of 10 trial reviews for toxicity and 10 of 10 for irony, but those were all human-positive cases and the codebook was tuned on them, so this is a best case, not an accuracy estimate.
-- **Toxic types and topics:** Gemini quotes exact words from each toxic review and 96.2% of the quotes appear word for word in the review (the rest are dropped). The topics come from Sensemaker on 100 of the 1,669 toxic reviews. No human has checked either yet.
-- **Strongest claim supported:** On these three games, with this codebook and rule, Gemini labels about a fifth of reviews as toxic and a quarter as ironic.
-- **Claim not supported:** That Gemini is accurate on non-English reviews, that 22.7% describes Steam as a whole, or that the toxic types and topics are human-verified.
+- **Main result:** After the cheating rule, 22.7% of reviews are toxic (47.5% before; most of those were complaints about cheaters) and 25.0% are ironic. Among the 1,669 toxic reviews, personal insults are the most common type (48.5%) and identity attacks the second (25.9%). Sensemaker on 100 of them found four main topics, led by xenophobic and nationality-based discrimination (34%).
+- **Limitations:** These are Gemini's labels. We have not checked the full run against humans, and not at all on non-English reviews. The cheating rule was written after we saw the first-pass results. The toxic words, types and topics are Gemini's and no human has checked them; the topics come from only 100 of the 1,669 toxic reviews. On the 10-review trial Gemini matched the human label 9 of 10 times for toxicity and 10 of 10 for irony, but those were all human-positive cases and the codebook was tuned on them, so that is a best case, not an accuracy estimate. A yes label means the review text says it, not that the event happened.
+- **What we claim:** On these three games, with this codebook and rule, Gemini labels about a fifth of reviews as toxic and a quarter as ironic. We do not claim it is accurate on non-English reviews, that 22.7% describes Steam as a whole, or that the toxic types and topics are human-verified.
+- **Data and privacy:** Committed: the human pilot labels, Gemini's labels, the toxic-words evidence and the Sensemaker output (review text, labels, short reasons, quotes, topics). User IDs are not included. Not on GitHub: `.env`, API keys, Google Cloud credentials, `data/raw/`, `data/private/`.
 
-## Final project website
+## Run the code
 
-The site is `index.html` (the four-tab presentation) in the repository root. Older pages are in `archive/`: `details.html` (the full details), `alt.html` (the earlier version of the site) and `alt-content.html`, which reads `content.md` and renders it. The header of `index.html` has no button for `details.html` any more; open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`. Their text and numbers are written directly in the files, so to change them edit the HTML and push to `main`. If a number changes, update it in `index.html`, and in `archive/details.html` if you still use it. Editing `content.md` only changes the `alt-content.html` page. GitHub Pages updates in 1 to 2 minutes. The site is public, so do not put restricted data or credentials in any of these files.
+Use `notebooks/reproducible/`. Pick the `.venv` environment as the notebook kernel, then Run All `01` to `05` in order. By default it reuses our saved Gemini results: **no API key, no cost, and nothing in `data/` changes** (new files go to `notebooks/reproducible/export_reproducible/`). The switch to call Gemini again, or to use your own data, is in the first cell of `02`. Details: [notebooks/reproducible/README.md](notebooks/reproducible/README.md).
+
+```bash
+uv sync --frozen                              # the environment (needs uv and Python 3.13: https://docs.astral.sh/uv/)
+uv pip install python-dotenv                  # only to call Gemini again; then cp .env.example .env and add GEMINI_API_KEY (Vertex AI: docs/vertex-ai-setup.md)
+uv pip install "kagglehub[pandas-datasets]"   # only to download the Kaggle data again
+```
+
+Never commit `.env`. Re-running Sensemaker (`05`) also needs internet and git: it clones Sensemaker and sets up its own environment.
+
+## Reference: our original notebooks (`notebooks/`)
+
+These produced our numbers. Each has a Run-All copy in `notebooks/reproducible/` (`01_` to `05_`).
+
+- `kappa_test.ipynb`: kappa between the two sets of human labels on the 90-review pilot (`data/blind_labelling_annotator_1.csv` and `_2.csv`).
+- `scale_up.ipynb`: tests Gemini on 10 reviews, then labels all 7,363 (first pass, 47.5% toxic). Output `data/gemini_labels_*.csv`; every label is cached in `data/gemini_full_*.jsonl`, so a re-run costs nothing.
+- `harm_recheck.ipynb`: re-asks about the 3,499 toxic reviews with the cheating rule; 1,669 stay toxic (22.7%). Output `data/gemini_harm_recheck_*.csv`. The master table `data/gemini_labels_final_*.csv` (first-pass, re-check and final label) is rebuilt by `reproducible/03_harm_recheck.ipynb`.
+- `toxic_evidence.ipynb`: for the 1,669, up to 3 exact toxic phrases with a type and a target. Output `data/toxic_evidence/`, plus a 30-row spot-check file for a human to fill in.
+- `sensemaker_topics.ipynb`: Sensemaker topics for the toxic reviews. `SAMPLE = 100` is the run on the website. Output `data/sensemaker_topics/out_<N>/`. The free Gemini quota hit rate limits, so use a paid key for the full run.
+- `scripts/`: `steam_labeling.py` (labeling with parallel requests, retries and cache), `harm_recheck.py` (re-check), `toxic_evidence.py` (toxic words).
+- `prompts/`: `codebook_exact.txt` (first pass), `cheating_rule.txt` (added after the codebook in the second pass), `toxic_evidence.txt`, `sensemaker_context.md`.
+
+Other folders: `data/` (all labels, evidence and caches), `index.html` (the website), `archive/` (older pages), `others/` (Richard's side-track workflow, not on the website), `docs/` (Vertex AI setup).
+
+## Website
+
+`index.html` is the site (GitHub Pages). Its numbers are written in the file and come from `data/gemini_labels_final_*.csv` and `data/sensemaker_topics/out_100/`. The toxic-words results are only in `archive/details.html` (open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`). To change a number, edit the HTML and push to `main`; Pages updates in 1 to 2 minutes. The site is public, so no restricted data or credentials in these files.
 
 ## Before submitting
 
