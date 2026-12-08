@@ -56,27 +56,3 @@ Other folders: `data/` (all labels, evidence and caches), `index.html` (the webs
 ## Website
 
 `index.html` is the site (GitHub Pages). Its numbers are written in the file and come from `data/gemini_labels_final_*.csv` and `data/sensemaker_topics/out_100/`. The toxic-words results are only in `archive/details.html` (open it at `https://ghifariyadi.github.io/team-steam/archive/details.html`). To change a number, edit the HTML and push to `main`; Pages updates in 1 to 2 minutes. The site is public, so no restricted data or credentials in these files.
-
-## Before submitting
-
-- [ ] Every teammate can clone and open the repository.
-- [ ] `uv sync --frozen` creates the supported environment.
-- [x] The README gives the actual run order.
-- [ ] Important notebooks run from top to bottom in a fresh kernel.
-- [ ] Scripts can be run from the repository folder with their documented command.
-- [ ] The website includes the required research, evidence, interpretation, limitation, reproducibility, and reference sections.
-- [ ] Figures and reported values match the notebooks and scripts.
-- [ ] The GitHub Pages URL works in a signed-out browser.
-- [ ] A PDF snapshot of the website is ready as a presentation backup.
-- [x] The data source, exclusions, and sharing limits are documented.
-- [ ] No credentials, restricted data, or accidental large files are present.
-- [ ] The final contribution of each team member is recorded.
-
-### Project to-do
-
-- [ ] Fill in the 30-row spot-check `data/toxic_evidence/toxic_evidence_spotcheck_*.csv` (the `human_ok` column is empty).
-- [ ] Run Sensemaker on all 1,669 toxic reviews (`SAMPLE = None`). The website shows the 100-review run.
-- [x] Rebuild `data/gemini_labels_final_*.csv` from the notebooks (done in `notebooks/reproducible/03_harm_recheck.ipynb`; not added to the original notebooks).
-- [ ] Check Gemini against a human on a random sample of the full run, including non-English reviews.
-- [ ] Decide whether to keep or drop the gender and age label (the label is still in the data; the research question on the website no longer mentions it).
-- [ ] Have a teammate read the 161 non-cheating reviews that changed in the re-check (see `data/gemini_harm_recheck_*.csv`, where `harm_mention_v2` is `no` and the review does not mention cheating).
