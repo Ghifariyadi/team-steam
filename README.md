@@ -37,6 +37,8 @@ Never commit `.env`. Re-running Sensemaker (`05`) also needs internet and git: i
 - **Saved results (default):** a few minutes for all five notebooks, because it only reads our files.
 - **Calling Gemini again:** about 1 hour in our run. `02` took 42 min (7,365 reviews), `03` 14 min (3,520) and `04` 4 min (1,662). `01` takes seconds. We did not time a full Sensemaker re-run in `05`. Times depend on Gemini's rate limits. To test first, set `LABEL_LIMIT = 50` in `02` and `SAMPLE = 100` in `03`.
 
+**If a notebook or pipeline fails,** let Muhammad Ghifariyadi know: ghifariyadi@berkeley.edu or ghifariyadi.muhammad@gmail.com.
+
 ## Reference: our original notebooks (`notebooks/`)
 
 These produced our numbers. Each has a Run-All copy in `notebooks/reproducible/` (`01_` to `05_`).

@@ -4,6 +4,8 @@ This folder lets anyone run our analysis again without touching our own notebook
 
 Our files in `data/` are only read, never written. Everything new goes to `export_reproducible/` (it is created when needed and is not committed to GitHub). It also holds `mode.json`, the small file where 02 remembers your choice.
 
+**If a notebook or pipeline fails,** let Muhammad Ghifariyadi know: ghifariyadi@berkeley.edu or ghifariyadi.muhammad@gmail.com.
+
 ## What each notebook is for
 
 Each notebook answers one question. They run in order because each one uses the result of the one before (01 stands alone).
