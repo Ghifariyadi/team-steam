@@ -22,7 +22,7 @@ Where each requirement is. Each item links to its source.
 - A clear README with setup instructions and the actual run order: [Run the code](#run-the-code) below and [`notebooks/reproducible/README.md`](notebooks/reproducible/README.md)
 - Organized notebooks and scripts with distinct, understandable roles: [`notebooks/reproducible/`](notebooks/reproducible/) (`01` to `05`), [`scripts/`](scripts/), [`prompts/`](prompts/)
 - The pinned environment files and safe data-access or reconstruction instructions: [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`.python-version`](.python-version), [`.env.example`](.env.example), and [Run the code](#run-the-code) for downloading the Kaggle data again
-- Code and outputs that agree with the website: kappa in `01`, the 47.5% and 22.7% and the toxicity by recommendation and by irony tables in `03`, the evidence in `04`, the topics in `05`. Our saved results are in [`data/`](data/)
+- Code and outputs that agree with the website: kappa in [`kappa_test.ipynb`](notebooks/kappa_test.ipynb), the 47.5% and 22.7% in [`harm_recheck.ipynb`](notebooks/harm_recheck.ipynb) (section 6), the toxicity by recommendation and by irony tables in [`reproducible/03_harm_recheck.ipynb`](notebooks/reproducible/03_harm_recheck.ipynb) (section 8), the topics in [`sensemaker_topics.ipynb`](notebooks/sensemaker_topics.ipynb). Each has a tidier copy in `notebooks/reproducible/`. Our saved results are in [`data/`](data/)
 - No credentials, restricted data, or accidental large files: [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`data/`](data/)
 
 ## The project
@@ -62,6 +62,7 @@ Never commit `.env`. Re-running Sensemaker (`05`) is optional and separate from 
 **How long it takes:**
 - **Saved results (default):** a few minutes for all five notebooks, because it only reads our files.
 - **Calling Gemini again:** about 1 hour in our run. `02` took 42 min (7,365 reviews), `03` 14 min (3,520) and `04` 4 min (1,662). `01` takes seconds. The Sensemaker re-run in `05` did not succeed in our test because it hit the API quota (it can only use an API key, not Vertex AI). Sensemaker did work in our original project run, and that is the output on the website, so `05` shows that saved output by default. Times depend on Gemini's rate limits. To test first, set `LABEL_LIMIT = 50` in `02` and `SAMPLE = 100` in `03`.
+- **Numbers when you run it again:** The 47.5% and 22.7% on the website are from our first run (`notebooks/harm_recheck.ipynb`). If you run it again in `notebooks/reproducible/03_harm_recheck.ipynb`, the result is about the same. Our own re-run gave 47.8% and 22.6%.
 
 **If a notebook or pipeline fails,** let Muhammad Ghifariyadi know: ghifariyadi@berkeley.edu or ghifariyadi.muhammad@gmail.com.
 
