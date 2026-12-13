@@ -1,5 +1,7 @@
 """Scale-up labeling helpers for notebooks/scale_up.ipynb (section 4).
 
+# Separate file to keep the main notebook clean and easy to read. Sanity checks: logic and outputs checked.
+
 Keeps the notebook short: all the plumbing (resume-from-cache, parallel requests, retries,
 the live progress panel, export) lives here. The notebook only sets the options and calls
 `LabelRun(...).start()` / `.export()`.
