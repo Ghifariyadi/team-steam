@@ -31,3 +31,5 @@ TASK FOR THIS CALL
 Decide harm_mention again for this review, using the full codebook above plus this additional rule.
 Do NOT label irony or gender_age. Answer only with harm_mention (yes, no or uncertain) and harm_reason
 (one short sentence in English).
+
+-- this is not the logc, pls ignore - Sanity checks: logic checked.
